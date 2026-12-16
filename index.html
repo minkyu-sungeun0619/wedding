@@ -1499,7 +1499,8 @@
   }
 
   bgmBtn.addEventListener('click', function () {
-    if (bgmPlaying) {
+    // 같은 탭의 touchstart가 먼저 재생을 시작했을 수 있으므로 실제 재생 상태로 판단
+    if (!bgm.paused) {
       bgmUserPaused = true;
       if (fadeRaf) cancelAnimationFrame(fadeRaf);
       bgm.pause();
@@ -1515,8 +1516,10 @@
     bgmPlay(true);
     var gestureUsed = false;
     var gestures = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
-    function onFirstGesture() {
+    function onFirstGesture(e) {
       if (gestureUsed) return;
+      // 음악 버튼 탭은 버튼 핸들러가 처리 (자동 재생과 겹쳐 바로 멈추는 것을 막음)
+      if (e && e.target && bgmBtn.contains(e.target)) return;
       gestureUsed = true;
       gestures.forEach(function (ev) {
         document.removeEventListener(ev, onFirstGesture, true);
