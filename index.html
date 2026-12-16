@@ -760,6 +760,72 @@
     line-height: 1.7;
   }
 
+  /* ── 좋아요 (축하해요 ♥) ── */
+  .like-wrap {
+    margin: 2px 0 20px;
+    text-align: center;
+  }
+
+  .like-wrap[hidden] { display: none; }
+
+  .like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 19px;
+    border: 1px solid var(--line-gold);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-family: var(--serif-ko);
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-indent: 0.14em;
+    border-radius: 999px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+
+  .like-heart {
+    display: inline-block;
+    font-size: 12.5px;
+    line-height: 1;
+    color: #C6B79E;
+    transition: color 0.25s ease;
+  }
+
+  .like-count {
+    font-family: var(--serif-en);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-indent: 0;
+    color: var(--gold);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .like-btn[aria-pressed="true"] {
+    background: var(--gold-soft);
+    border-color: rgba(156, 137, 107, 0.48);
+    color: var(--ink);
+  }
+
+  .like-btn[aria-pressed="true"] .like-heart { color: var(--gold); }
+
+  .like-btn[disabled] { cursor: default; }
+
+  @keyframes likePulse {
+    0% { transform: scale(1); }
+    38% { transform: scale(1.55); }
+    68% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+  }
+
+  .like-heart.pulse { animation: likePulse 0.6s ease; }
+
   /* ── 방명록 ── */
   .gb-form {
     text-align: left;
@@ -1198,7 +1264,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
-    .gallery-item img, .acc-trigger .arrow, .toast { transition: none; }
+    .gallery-item img, .acc-trigger .arrow, .toast,
+    .like-btn, .like-heart { transition: none; }
+    .like-heart.pulse { animation: none; }
     .hero-script-text, .hero-rule, .hero-date, .hero-subdate,
     .frame-mat, .hero-names span, .hero-venue {
       animation: none !important;
@@ -1473,6 +1541,14 @@
     <p class="sec-en">Guestbook</p>
     <h2 class="sec-ko">축하의 말씀</h2>
     <div class="divider-line"></div>
+
+    <div class="like-wrap" id="likeWrap" hidden>
+      <button class="like-btn" id="likeBtn" type="button" aria-pressed="false" aria-label="축하해요">
+        <span class="like-heart" aria-hidden="true">♥</span>
+        <span class="like-text">축하해요</span>
+        <span class="like-count" id="likeCount">0</span>
+      </button>
+    </div>
 
     <form class="gb-form" id="gbForm" novalidate>
       <div class="gb-row">
@@ -2097,6 +2173,7 @@
     gbSetState('축하 메시지를 불러오는 중…', false);
     gbRequest(GB_URL + '?t=' + Date.now(), { method: 'GET', cache: 'no-store' }).then(function (data) {
       if (!data || !data.ok || !Array.isArray(data.items)) throw new Error('format');
+      likeApplyServer(data.pageLikes);
       var old = gbList.querySelectorAll('.gb-card');
       Array.prototype.forEach.call(old, function (c) { gbList.removeChild(c); });
       gbItems = data.items;
@@ -2202,6 +2279,97 @@
         gbSubmit.textContent = GB_LABEL;
       });
     });
+  }
+
+  /* ─────────────────────────────────────────
+     좋아요 (축하해요 ♥)
+     GET  : 응답의 pageLikes(숫자) — 없으면 버튼을 숨깁니다(구버전 스크립트 대비)
+     POST : { action:'like_page', delta: 1 | -1 }
+     한 기기에서 한 번만: localStorage 'wedding_liked'
+     ───────────────────────────────────────── */
+  var LIKE_KEY = 'wedding_liked';
+  var likeWrap = document.getElementById('likeWrap');
+  var likeBtn = document.getElementById('likeBtn');
+  var likeHeart = likeBtn ? likeBtn.querySelector('.like-heart') : null;
+  var likeCountEl = document.getElementById('likeCount');
+  var likeLiked = false;
+  var likeValue = 0;
+  var likeBusy = false;
+
+  function likeStored() {
+    try { return window.localStorage.getItem(LIKE_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function likeStore(on) {
+    try {
+      if (on) window.localStorage.setItem(LIKE_KEY, '1');
+      else window.localStorage.removeItem(LIKE_KEY);
+    } catch (e) {}
+  }
+
+  function likePaint() {
+    if (!likeBtn) return;
+    likeBtn.setAttribute('aria-pressed', likeLiked ? 'true' : 'false');
+    likeBtn.setAttribute('aria-label', (likeLiked ? '축하해요 취소' : '축하해요') + ' ' + likeValue + '명');
+    likeBtn.setAttribute('data-count', String(likeValue));
+    if (likeCountEl) likeCountEl.textContent = String(likeValue);
+  }
+
+  /* 서버 응답의 pageLikes로 맞춥니다. 숫자가 아니면(구버전) 버튼을 감춥니다. */
+  function likeApplyServer(n) {
+    if (typeof n !== 'number' || !isFinite(n)) {
+      if (likeWrap) likeWrap.hidden = true;
+      return;
+    }
+    likeValue = Math.max(0, Math.round(n));
+    if (likeWrap) likeWrap.hidden = false;
+    likePaint();
+  }
+
+  function likeToggle() {
+    if (likeBusy || !likeBtn) return;
+    likeBusy = true;
+    likeBtn.disabled = true;
+    var delta = likeLiked ? -1 : 1;
+    gbRequest(GB_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'like_page', delta: delta })
+    }).then(function (data) {
+      if (!data || !data.ok || typeof data.pageLikes !== 'number') {
+        throw new Error((data && data.error) || 'like');
+      }
+      likeLiked = (delta === 1);
+      likeStore(likeLiked);
+      likeValue = Math.max(0, Math.round(data.pageLikes));
+      likePaint();
+      if (likeLiked) {
+        if (likeHeart) {
+          likeHeart.classList.remove('pulse');
+          void likeHeart.offsetWidth;
+          likeHeart.classList.add('pulse');
+        }
+        toast('따뜻한 축하 감사합니다');
+      } else {
+        toast('축하를 잠시 내려놓았습니다');
+      }
+    }).catch(function () {
+      likePaint();
+      toast('좋아요를 저장하지 못했어요. 잠시 후 다시 시도해 주세요');
+    }).then(function () {
+      likeBusy = false;
+      likeBtn.disabled = false;
+    });
+  }
+
+  if (likeBtn) {
+    likeLiked = likeStored();
+    likeBtn.addEventListener('click', likeToggle);
+    if (likeHeart) {
+      likeHeart.addEventListener('animationend', function () {
+        likeHeart.classList.remove('pulse');
+      });
+    }
   }
 
   if (gbForm) gbLoad();
