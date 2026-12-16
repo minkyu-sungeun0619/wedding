@@ -786,7 +786,7 @@
     <p class="schedule-detail">2027년 6월 19일 토요일 오후 5시 40분</p>
     <p class="schedule-sub">웨딩시그니처 2층 트리니티홀 · 서울 마포구 양화로 87</p>
 
-    <button class="ghost-btn" type="button" id="saveIcs">예식 일정 저장하기</button>
+    <a class="ghost-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%EA%B9%80%EB%AF%BC%EA%B7%9C%20%E2%99%A5%20%EC%A1%B0%EC%84%B1%EC%9D%80%20%EA%B2%B0%ED%98%BC%EC%8B%9D&amp;dates=20270619T084000Z%2F20270619T104000Z&amp;details=2027%EB%85%84%206%EC%9B%94%2019%EC%9D%BC%20%ED%86%A0%EC%9A%94%EC%9D%BC%20%EC%98%A4%ED%9B%84%205%EC%8B%9C%2040%EB%B6%84&amp;location=%EC%9B%A8%EB%94%A9%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%202%EC%B8%B5%20%ED%8A%B8%EB%A6%AC%EB%8B%88%ED%8B%B0%ED%99%80%2C%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C%2087" target="_blank" rel="noopener">예식 일정 저장하기</a>
   </section>
 
   <!-- 갤러리 -->
@@ -1125,36 +1125,6 @@
       else document.getElementById('lbPrev').click();
     }
   }, { passive: true });
-
-  /* ── 예식 일정 저장 (아이캘린더 / 구글 캘린더) ── */
-  document.getElementById('saveIcs').addEventListener('click', function () {
-    var lines = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//wedding-invitation//KO',
-      'CALSCALE:GREGORIAN',
-      'BEGIN:VEVENT',
-      'UID:20270619T084000Z-mingyu-seongeun',
-      'DTSTAMP:20270101T000000Z',
-      'DTSTART:20270619T084000Z',
-      'DTEND:20270619T104000Z',
-      'SUMMARY:김민규 ♥ 조성은 결혼식',
-      'LOCATION:웨딩시그니처 2층\\, 서울 마포구 양화로 87',
-      'DESCRIPTION:2027년 6월 19일 토요일 오후 5시 40분',
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ];
-    var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'wedding-2027-06-19.ics';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-    toast('일정 파일을 저장합니다');
-  });
 
   /* ── 스크롤 등장 효과 ── */
   var reveals = document.querySelectorAll('.reveal');
