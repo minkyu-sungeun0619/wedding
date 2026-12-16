@@ -1457,11 +1457,11 @@
         <desc id="mapDesc">양화로를 따라 서쪽에 합정역, 동쪽에 홍대입구역이 있고 그 사이 도로 북측에 웨딩시그니처가 있습니다.</desc>
         <style>
           .vmname { font-family: 'Noto Serif KR', serif; font-weight: 500; fill: #2E2B27; }
-          .vmsub  { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #7F7A72; }
+          .vmsub  { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #7C7770; }
           .vmtime { font-family: 'Pretendard Variable', Pretendard, sans-serif; font-weight: 600; fill: #9C896B; }
           .vmmute { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #9B968E; }
-          .vmroadname { font-family: 'Noto Serif KR', serif; fill: #8B867E; }
-          .vmhalo-road { paint-order: stroke; stroke: #E9E7E1; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+          .vmroadname { font-family: 'Noto Serif KR', serif; fill: #8A857D; }
+          .vmhalo-road { paint-order: stroke; stroke: #E4E0D7; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
         </style>
 
         <defs>
@@ -1474,26 +1474,57 @@
         </defs>
 
         <!-- 도로 바탕: 블록 사이로 도로가 드러나고, 블록 모서리를 둥글게 깎아 길모퉁이가 부드럽게 휩니다 -->
-        <rect width="620" height="540" fill="#E9E7E1"/>
+        <rect width="620" height="540" fill="#E4E0D7"/>
 
         <!-- 블록 -->
-        <g fill="#F5F4EF">
-          <rect x="16" y="16" width="84" height="120" rx="16"/>
-          <rect x="16" y="152" width="84" height="88" rx="16"/>
-          <rect x="138" y="16" width="304" height="224" rx="18"/>
+        <g fill="#FAF9F5">
+          <rect x="16" y="16" width="84" height="120" rx="18"/>
+          <rect x="16" y="152" width="84" height="88" rx="18"/>
+          <rect x="138" y="16" width="304" height="224" rx="20"/>
           <rect x="480" y="16" width="124" height="96" rx="18"/>
           <rect x="480" y="128" width="124" height="112" rx="18"/>
         </g>
-        <g fill="#F1F0EA">
-          <rect x="16" y="286" width="84" height="226" rx="16"/>
-          <rect x="138" y="286" width="150" height="226" rx="18"/>
-          <rect x="302" y="286" width="140" height="226" rx="18"/>
+        <g fill="#F7F6F1">
+          <rect x="16" y="286" width="84" height="226" rx="18"/>
+          <rect x="138" y="286" width="150" height="226" rx="20"/>
+          <rect x="302" y="286" width="140" height="226" rx="20"/>
           <rect x="480" y="286" width="124" height="104" rx="18"/>
           <rect x="480" y="406" width="124" height="106" rx="18"/>
         </g>
 
+        <!-- 블록 안 건물 (부드러운 사각형) -->
+        <g fill="#EFECE4">
+          <rect x="30" y="30" width="30" height="26" rx="7"/>
+          <rect x="66" y="30" width="20" height="42" rx="7"/>
+          <rect x="158" y="30" width="54" height="34" rx="8"/>
+          <rect x="222" y="30" width="36" height="50" rx="8"/>
+          <rect x="270" y="30" width="50" height="34" rx="8"/>
+          <rect x="330" y="30" width="38" height="48" rx="8"/>
+          <rect x="382" y="30" width="44" height="34" rx="8"/>
+          <rect x="156" y="140" width="34" height="58" rx="9"/>
+          <rect x="390" y="140" width="34" height="58" rx="9"/>
+          <rect x="496" y="34" width="56" height="26" rx="7"/>
+          <rect x="496" y="70" width="44" height="26" rx="7"/>
+          <rect x="496" y="144" width="48" height="34" rx="8"/>
+          <rect x="556" y="144" width="28" height="48" rx="8"/>
+          <rect x="30" y="372" width="44" height="30" rx="8"/>
+          <rect x="30" y="414" width="28" height="44" rx="8"/>
+          <rect x="30" y="470" width="44" height="24" rx="7"/>
+          <rect x="152" y="404" width="50" height="32" rx="8"/>
+          <rect x="152" y="448" width="38" height="42" rx="8"/>
+          <rect x="218" y="404" width="44" height="30" rx="8"/>
+          <rect x="218" y="446" width="50" height="44" rx="8"/>
+          <rect x="314" y="404" width="44" height="30" rx="8"/>
+          <rect x="314" y="446" width="50" height="42" rx="8"/>
+          <rect x="376" y="412" width="48" height="28" rx="8"/>
+          <rect x="492" y="356" width="44" height="24" rx="7"/>
+          <rect x="550" y="300" width="40" height="30" rx="7"/>
+          <rect x="496" y="420" width="46" height="32" rx="8"/>
+          <rect x="496" y="466" width="60" height="28" rx="7"/>
+        </g>
+
         <!-- 도로 중심선 -->
-        <g stroke="#FDFCFA" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="9 13" opacity="0.85">
+        <g stroke="#FBF9F5" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="9 13" opacity="0.9">
           <path d="M0 263 H620"/>
           <path d="M119 0 V540"/>
           <path d="M461 0 V540"/>
@@ -1504,8 +1535,8 @@
 
         <!-- 예식장 -->
         <g>
-          <rect x="200" y="134" width="180" height="96" rx="26" fill="#9C896B" opacity="0.13" filter="url(#vmBlur8)"/>
-          <rect x="212" y="138" width="156" height="86" rx="22" fill="#7E6E58" opacity="0.13" filter="url(#vmBlur5)"/>
+          <rect x="200" y="134" width="180" height="96" rx="28" fill="#9C896B" opacity="0.14" filter="url(#vmBlur8)"/>
+          <rect x="212" y="138" width="156" height="86" rx="22" fill="#7E6E58" opacity="0.12" filter="url(#vmBlur5)"/>
           <rect x="208" y="132" width="164" height="90" rx="20" fill="#FDFBF5" stroke="#DBCDB3" stroke-width="1.2"/>
           <circle cx="290" cy="152" r="14" fill="#9C896B" opacity="0.10"/>
           <path d="M290 139.5c-4.7 0-8.4 3.8-8.4 8.4 0 6 8.4 13.6 8.4 13.6s8.4-7.6 8.4-13.6c0-4.6-3.8-8.4-8.4-8.4z" fill="#9C896B"/>
@@ -1522,11 +1553,11 @@
 
           <rect x="44" y="303" width="150" height="42" rx="21" fill="#7E6E58" opacity="0.10" filter="url(#vmBlur5)"/>
           <rect x="44" y="300" width="150" height="42" rx="21" fill="#FDFCFA" stroke="#E1D7C3" stroke-width="1"/>
-          <circle cx="84" cy="321" r="4.5" fill="#3CB44A"/>
-          <circle cx="100" cy="321" r="4.5" fill="#CD7C2F"/>
-          <text class="vmname" x="112" y="327" font-size="16" letter-spacing="0.3">합정역</text>
+          <circle cx="80" cy="321" r="4.5" fill="#3CB44A"/>
+          <circle cx="96" cy="321" r="4.5" fill="#CD7C2F"/>
+          <text class="vmname" x="108" y="327" font-size="17" letter-spacing="0.2">합정역</text>
 
-          <text class="vmsub" x="119" y="360" font-size="10.5" text-anchor="middle" letter-spacing="0.2">2호선 · 6호선</text>
+          <text class="vmsub" x="119" y="360" font-size="11" text-anchor="middle" letter-spacing="0.2">2호선 · 6호선</text>
           <text class="vmtime" x="119" y="378" font-size="11" text-anchor="middle" letter-spacing="0.1">2번 출구에서 도보 5분</text>
         </g>
 
@@ -1538,18 +1569,18 @@
 
           <rect x="376" y="303" width="170" height="42" rx="21" fill="#7E6E58" opacity="0.10" filter="url(#vmBlur5)"/>
           <rect x="376" y="300" width="170" height="42" rx="21" fill="#FDFCFA" stroke="#E1D7C3" stroke-width="1"/>
-          <circle cx="412" cy="321" r="4.5" fill="#3CB44A"/>
-          <circle cx="428" cy="321" r="4.5" fill="#0090D2"/>
-          <text class="vmname" x="440" y="326.5" font-size="15.5" letter-spacing="0.2">홍대입구역</text>
+          <circle cx="407" cy="321" r="4.5" fill="#3CB44A"/>
+          <circle cx="423" cy="321" r="4.5" fill="#0090D2"/>
+          <text class="vmname" x="435" y="326.5" font-size="17" letter-spacing="0.2">홍대입구역</text>
 
-          <text class="vmsub" x="461" y="360" font-size="10.5" text-anchor="middle" letter-spacing="0.2">2호선 · 공항철도</text>
+          <text class="vmsub" x="461" y="360" font-size="11" text-anchor="middle" letter-spacing="0.2">2호선 · 공항철도</text>
           <text class="vmtime" x="461" y="378" font-size="11" text-anchor="middle" letter-spacing="0.1">9번 출구에서 도보 15분</text>
         </g>
 
         <!-- 나침반 -->
-        <g opacity="0.5">
-          <path d="M588 28 L594 50 L588 44 L582 50 Z" fill="#9C896B"/>
-          <text x="588" y="65" font-size="10.5" text-anchor="middle" fill="#9C896B" letter-spacing="1" style="font-family:'Pretendard Variable',Pretendard,sans-serif;">N</text>
+        <g opacity="0.45">
+          <path d="M588 26 L594 48 L588 42 L582 48 Z" fill="#9C896B"/>
+          <text x="588" y="63" font-size="10.5" text-anchor="middle" fill="#9C896B" letter-spacing="1" style="font-family:'Pretendard Variable',Pretendard,sans-serif;">N</text>
         </g>
 
         <text class="vmmute" x="310" y="531" font-size="10" text-anchor="middle">※ 약도이므로 실제 축척과 다릅니다</text>
