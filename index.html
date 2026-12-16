@@ -69,6 +69,9 @@
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    /* Cormorant Garamond 기본값(올드스타일 숫자)은 5·4·7·9가 아래로 내려앉아 들쭉날쭉해 보입니다.
+       페이지 전체 숫자를 라이닝(높이 맞춤)·고정폭으로 통일합니다. */
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   body {
@@ -139,16 +142,20 @@
     line-height: 1.2;
     margin: 0;
     color: var(--ink);
-    font-variant-numeric: lining-nums;
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
+  /* 시간 표기: 올드스타일 숫자가 아닌 라이닝 숫자 + Noto Serif KR로 또렷하게 */
   .hero-subdate {
-    font-family: var(--serif-en);
-    font-size: 10.5px;
-    letter-spacing: 0.26em;
-    color: var(--ink-mute);
-    margin: 8px 0 32px;
-    text-indent: 0.26em;
+    font-family: var(--serif-ko);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    color: var(--ink-soft);
+    margin: 9px 0 32px;
+    text-indent: 0.18em;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: 'lnum' 1, 'tnum' 1;
   }
 
   .frame-mat {
@@ -181,13 +188,15 @@
     text-indent: 0.16em;
   }
 
-  .hero-names .amp {
-    font-family: var(--serif-en);
-    font-style: italic;
-    font-size: 17px;
+  .hero-names .heart {
+    font-family: var(--serif-ko);
+    font-style: normal;
+    font-size: 11px;
+    line-height: 1;
     color: var(--gold);
     letter-spacing: 0;
     text-indent: 0;
+    transform: translateY(-1px);
   }
 
   .hero-venue {
@@ -314,24 +323,30 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    padding: 0 6px 14px;
+    padding: 2px 6px 13px;
     border-bottom: 1px solid var(--line);
     margin-bottom: 14px;
   }
 
   .cal-month {
-    font-family: var(--serif-en);
-    font-size: 16px;
-    letter-spacing: 0.1em;
+    font-family: var(--serif-ko);
+    font-size: 23px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
     color: var(--ink);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: 'lnum' 1, 'tnum' 1;
   }
 
   .cal-dday {
-    font-family: var(--serif-en);
-    font-size: 11px;
-    letter-spacing: 0.1em;
+    font-family: var(--serif-ko);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
     color: var(--gold);
-    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: 'lnum' 1, 'tnum' 1;
   }
 
   .cal-grid {
@@ -641,52 +656,96 @@
 
   .acc-panel {
     display: none;
-    padding: 2px 16px 14px;
+    padding: 13px 14px 14px;
     border-top: 1px solid var(--line);
   }
 
   .acc-item.open .acc-panel { display: block; }
 
+  /* 계좌 카드: 이름을 맨 위에 크게, 계좌·연락처는 각각 복사 */
   .acct {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    padding: 14px 14px 4px;
+  }
+
+  .acct + .acct { margin-top: 10px; }
+
+  .acct-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .acct-role {
+    flex: none;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    border: 1px solid var(--line-gold);
+    padding: 2px 6px 1px;
+    text-indent: 0.14em;
+    line-height: 1.5;
+  }
+
+  .acct-name {
+    font-family: var(--serif-ko);
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .acct-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
   }
 
-  .acct:last-child { border-bottom: 0; padding-bottom: 0; }
+  .acct-row + .acct-row { border-top: 1px solid var(--line); }
 
   .acct-info {
     display: flex;
     flex-direction: column;
-    gap: 1px;
-    font-size: 12px;
-    color: var(--ink-soft);
+    gap: 2px;
     min-width: 0;
   }
 
-  .acct-bank { font-size: 11.5px; color: var(--ink-mute); }
-
-  .acct-num {
-    font-size: 13px;
-    color: var(--ink);
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
-    word-break: break-all;
+  .acct-label {
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-mute);
   }
 
-  .acct-holder { font-size: 11px; color: var(--ink-mute); }
+  .acct-num {
+    font-family: var(--sans);
+    font-size: 14.5px;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: 'lnum' 1, 'tnum' 1;
+    word-break: break-all;
+    user-select: text;
+    -webkit-user-select: text;
+  }
 
   .copy-btn {
     flex: none;
-    padding: 7px 12px;
+    padding: 8px 11px;
     border: 1px solid var(--line-gold);
     background: var(--paper);
     color: var(--ink-soft);
     font-family: var(--sans);
     font-size: 11px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
     cursor: pointer;
     border-radius: 0;
   }
@@ -694,7 +753,8 @@
   .copy-btn:active { background: var(--gold-soft); }
 
   .acct-empty {
-    margin: 14px 0 2px;
+    margin: 2px 0;
+    padding: 6px 2px;
     font-size: 12px;
     color: var(--ink-mute);
     line-height: 1.7;
@@ -1170,7 +1230,7 @@
 
     <div class="hero-names">
       <span>김민규</span>
-      <span class="amp">&amp;</span>
+      <span class="heart" aria-hidden="true">♥</span>
       <span>조성은</span>
     </div>
     <p class="hero-venue">웨딩시그니처 2층 트리니티홀<br>서울 마포구 양화로 87</p>
@@ -1488,7 +1548,14 @@
      ───────────────────────────────────────────── */
   var ACCOUNTS = {
     groom: [
-      { bank: '카카오뱅크', number: '3333029689697', display: '3333-02-9689697', holder: '김민규' }
+      {
+        role: '신랑',
+        name: '김민규',
+        bank: '카카오뱅크',
+        number: '3333029689697',
+        display: '3333-02-9689697',
+        phone: '010-4583-3558'
+      }
     ],
     bride: []
   };
@@ -1591,6 +1658,34 @@
   }
 
   /* ── 계좌 아코디언 ── */
+  function copyRow(label, value, copyValue, copyLabel, toastMsg) {
+    var row = document.createElement('div');
+    row.className = 'acct-row';
+
+    var info = document.createElement('div');
+    info.className = 'acct-info';
+    var lab = document.createElement('span');
+    lab.className = 'acct-label';
+    lab.textContent = label;
+    var val = document.createElement('span');
+    val.className = 'acct-num';
+    val.textContent = value;
+    info.appendChild(lab);
+    info.appendChild(val);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.textContent = copyLabel;
+    btn.setAttribute('aria-label', label + ' ' + value + ' ' + copyLabel);
+    btn.setAttribute('data-copy', copyValue);
+    btn.setAttribute('data-toast', toastMsg);
+
+    row.appendChild(info);
+    row.appendChild(btn);
+    return row;
+  }
+
   function renderAccounts() {
     document.querySelectorAll('[data-accounts]').forEach(function (panel) {
       var list = ACCOUNTS[panel.getAttribute('data-accounts')] || [];
@@ -1603,34 +1698,43 @@
         return;
       }
       list.forEach(function (a) {
-        var row = document.createElement('div');
-        row.className = 'acct';
+        var card = document.createElement('div');
+        card.className = 'acct';
 
-        var info = document.createElement('div');
-        info.className = 'acct-info';
-        var bank = document.createElement('span');
-        bank.className = 'acct-bank';
-        bank.textContent = a.bank || '';
-        var num = document.createElement('span');
-        num.className = 'acct-num';
-        num.textContent = a.display || a.number || '';
-        var holder = document.createElement('span');
-        holder.className = 'acct-holder';
-        holder.textContent = a.holder || '';
-        info.appendChild(bank);
-        info.appendChild(num);
-        info.appendChild(holder);
+        var head = document.createElement('div');
+        head.className = 'acct-head';
+        if (a.role) {
+          var role = document.createElement('span');
+          role.className = 'acct-role';
+          role.textContent = a.role;
+          head.appendChild(role);
+        }
+        var name = document.createElement('span');
+        name.className = 'acct-name';
+        name.textContent = a.name || a.holder || '';
+        head.appendChild(name);
+        card.appendChild(head);
 
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'copy-btn';
-        btn.textContent = '복사';
-        btn.setAttribute('data-copy', a.number || '');
-        btn.setAttribute('data-toast', '계좌번호를 복사했습니다');
+        if (a.number) {
+          card.appendChild(copyRow(
+            a.bank || '계좌',
+            a.display || a.number,
+            a.number,
+            '계좌 복사',
+            '계좌번호를 복사했습니다'
+          ));
+        }
+        if (a.phone) {
+          card.appendChild(copyRow(
+            '휴대폰',
+            a.phone,
+            a.phone,
+            '번호 복사',
+            '전화번호를 복사했습니다'
+          ));
+        }
 
-        row.appendChild(info);
-        row.appendChild(btn);
-        panel.appendChild(row);
+        panel.appendChild(card);
       });
     });
   }
@@ -1731,7 +1835,7 @@
   var bgmBtn = document.getElementById('bgmBtn');
   var bgmPlaying = false;
   var bgmUserPaused = false;
-  /* 음량: bgm.mp3 파일 자체를 -14dB(≈80%↓)로 낮춰 두었습니다.
+  /* 음량: bgm.mp3 파일 자체를 추가로 -14dB(음량 20%)로 낮춰 두었습니다(실측 약 -42 LUFS).
      iOS Safari는 audio.volume을 무시하므로 파일 쪽 감쇠가 실제 음량을 정하고,
      volume이 정상 적용되는 브라우저에서 같은 감쇠가 두 번 걸리지 않도록 목표 볼륨을 1로 보정합니다. */
   var bgmVolume = 0.2;
