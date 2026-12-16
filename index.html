@@ -1446,7 +1446,18 @@
   var bgmBtn = document.getElementById('bgmBtn');
   var bgmPlaying = false;
   var bgmUserPaused = false;
+  /* 음량: bgm.mp3 파일 자체를 -14dB(≈80%↓)로 낮춰 두었습니다.
+     iOS Safari는 audio.volume을 무시하므로 파일 쪽 감쇠가 실제 음량을 정하고,
+     volume이 정상 적용되는 브라우저에서 같은 감쇠가 두 번 걸리지 않도록 목표 볼륨을 1로 보정합니다. */
   var bgmVolume = 0.2;
+  var bgmVolWorks = false;
+  try {
+    bgm.volume = bgmVolume;
+    bgmVolWorks = Math.abs(bgm.volume - bgmVolume) < 0.01;
+  } catch (e) {
+    bgmVolWorks = false;
+  }
+  if (bgmVolWorks) bgmVolume = 1;
   var fadeRaf = 0;
 
   function bgmSetState(on) {
