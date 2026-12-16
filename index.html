@@ -6,7 +6,7 @@
 <title>김민규 ♥ 조성은 결혼합니다</title>
 <meta name="description" content="2027년 6월 19일 토요일 오후 5시 40분 · 웨딩시그니처 2층 트리니티홀">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F7F6F4">
+<meta name="theme-color" content="#F8F8F7">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://t2zzsrm7k6-creator.github.io/wedding/">
 
@@ -37,9 +37,9 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #F7F6F4;
-    --paper: #FDFCFB;
-    --surface: #F5F4F1;
+    --bg: #F8F8F7;
+    --paper: #FEFEFD;
+    --surface: #F5F5F4;
     --ink: #22201E;
     --ink-soft: #55524D;
     --ink-mute: #8C8781;
@@ -159,11 +159,21 @@
   }
 
   .frame-mat {
+    position: relative;
     background: var(--surface);
     padding: 11px;
     border: 1px solid var(--line-gold);
     margin: 0 auto 30px;
     max-width: 300px;
+  }
+
+  /* 아주 얇은 이중 샴페인골드 헤어라인 (바깥 테두리에서 4px 안쪽) */
+  .frame-mat::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(156, 137, 107, 0.22);
+    pointer-events: none;
   }
 
   .frame-mat img {
@@ -191,12 +201,12 @@
   .hero-names .heart {
     font-family: var(--serif-ko);
     font-style: normal;
-    font-size: 12.5px;
+    font-size: 16px;
     line-height: 1;
     color: var(--gold);
     letter-spacing: 0;
     text-indent: 0;
-    transform: translateY(-1px);
+    transform: translateY(-1.5px);
   }
 
   .hero-venue {
@@ -241,7 +251,7 @@
 
   /* ── Sections ── */
   .section {
-    padding: 46px 26px;
+    padding: 52px 26px;
     text-align: center;
     border-bottom: 1px solid var(--line);
   }
@@ -260,18 +270,34 @@
     font-family: var(--serif-ko);
     font-size: 17px;
     font-weight: 400;
-    letter-spacing: 0.08em;
-    margin: 0 0 26px;
+    letter-spacing: 0.1em;
+    margin: 0 0 30px;
     color: var(--ink);
-    text-indent: 0.08em;
+    text-indent: 0.1em;
   }
 
+  /* 가는 골드 선 + 가운데 작은 다이아몬드 (◆) 포인트 */
   .divider-line {
-    width: 22px;
-    height: 1px;
-    background: var(--gold);
-    margin: 0 auto 26px;
-    opacity: 0.65;
+    position: relative;
+    width: 74px;
+    height: 11px;
+    margin: 0 auto 28px;
+    background:
+      linear-gradient(var(--gold), var(--gold)) left center / 27px 1px no-repeat,
+      linear-gradient(var(--gold), var(--gold)) right center / 27px 1px no-repeat;
+    opacity: 0.6;
+  }
+
+  .divider-line::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin: -3px 0 0 -3px;
+    border: 1px solid var(--gold);
+    transform: rotate(45deg);
   }
 
   /* ── Greeting ── */
@@ -279,9 +305,10 @@
     font-family: var(--serif-ko);
     font-size: 14px;
     font-weight: 300;
-    line-height: 2.15;
+    line-height: 2.25;
+    letter-spacing: 0.012em;
     color: var(--ink-soft);
-    margin: 0 0 32px;
+    margin: 0 0 36px;
   }
 
   .family-box {
@@ -1412,18 +1439,18 @@
         <title id="mapTitle">웨딩시그니처 약도</title>
         <desc id="mapDesc">양화로를 따라 서쪽에 합정역, 동쪽에 홍대입구역이 있고 그 사이 도로 북측에 웨딩시그니처가 있습니다.</desc>
         <style>
-          .vmbg { fill: #FDFCFB; }
-          .vmroad { fill: #EAE7E0; }
-          .vmdash { stroke: #FDFCFB; stroke-width: 2.2; fill: none; }
-          .vmblock { fill: #F5F4F1; stroke: #E7E4DE; stroke-width: 1; }
-          .vmvenue { fill: #F1EDE5; stroke: #C2B096; stroke-width: 1.6; }
+          .vmbg { fill: #FEFEFD; }
+          .vmroad { fill: #EAEAE7; }
+          .vmdash { stroke: #FEFEFD; stroke-width: 2.2; fill: none; }
+          .vmblock { fill: #F5F5F4; stroke: #E8E8E3; stroke-width: 1; }
+          .vmvenue { fill: #F2F1EC; stroke: #C2B096; stroke-width: 1.6; }
           .vmname { font-family: 'Noto Serif KR', serif; font-weight: 500; fill: #2A2825; }
           .vmsub { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #6B6862; }
           .vmtime { font-family: 'Pretendard Variable', Pretendard, sans-serif; font-weight: 600; fill: #9C896B; }
           .vmtiny { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #938F88; }
-          .vmhalo { paint-order: stroke; stroke: #FDFCFB; stroke-width: 4.5; stroke-linejoin: round; }
-          .vmhalo-road { paint-order: stroke; stroke: #EAE7E0; stroke-width: 5; stroke-linejoin: round; }
-          .vmcbox { fill: #FDFCFB; stroke: #DCD8D0; stroke-width: 1; }
+          .vmhalo { paint-order: stroke; stroke: #FEFEFD; stroke-width: 4.5; stroke-linejoin: round; }
+          .vmhalo-road { paint-order: stroke; stroke: #EAEAE7; stroke-width: 5; stroke-linejoin: round; }
+          .vmcbox { fill: #FEFEFD; stroke: #DDDCD7; stroke-width: 1; }
           .vmroadname { font-family: 'Noto Serif KR', serif; fill: #8C877F; }
           .vmline { stroke: #C2B096; stroke-width: 1.2; fill: none; }
         </style>
@@ -1449,14 +1476,14 @@
         <!-- 예식장 -->
         <rect class="vmvenue" x="214" y="170" width="130" height="58"/>
         <path d="M279 112c-10.6 0-19.2 8.5-19.2 19 0 14.3 19.2 39 19.2 39s19.2-24.7 19.2-39c0-10.5-8.6-19-19.2-19z" fill="#9C896B"/>
-        <circle cx="279" cy="132" r="6.6" fill="#FDFCFB"/>
+        <circle cx="279" cy="132" r="6.6" fill="#FEFEFD"/>
         <text class="vmname" x="279" y="196" font-size="18" text-anchor="middle" letter-spacing="0.4">웨딩시그니처</text>
         <text class="vmtime" x="279" y="217" font-size="13" text-anchor="middle">2F 트리니티홀</text>
         <path d="M264 228 H294" stroke="#9C896B" stroke-width="3"/>
         <text class="vmtiny vmhalo" x="279" y="247" font-size="14" text-anchor="middle">정문</text>
 
         <!-- 합정역 -->
-        <circle cx="72" cy="273" r="11.5" fill="#FDFCFB" stroke="#9C896B" stroke-width="2.4"/>
+        <circle cx="72" cy="273" r="11.5" fill="#FEFEFD" stroke="#9C896B" stroke-width="2.4"/>
         <circle cx="72" cy="273" r="4" fill="#9C896B"/>
         <rect class="vmcbox" x="8" y="314" width="184" height="128" rx="1.5"/>
         <line class="vmline" x1="72" y1="285" x2="72" y2="314"/>
@@ -1466,7 +1493,7 @@
         <text class="vmtime" x="100" y="426" font-size="18" text-anchor="middle">도보 5분</text>
 
         <!-- 홍대입구역 -->
-        <circle cx="556" cy="273" r="11.5" fill="#FDFCFB" stroke="#9C896B" stroke-width="2.4"/>
+        <circle cx="556" cy="273" r="11.5" fill="#FEFEFD" stroke="#9C896B" stroke-width="2.4"/>
         <circle cx="556" cy="273" r="4" fill="#9C896B"/>
         <rect class="vmcbox" x="428" y="314" width="184" height="128" rx="1.5"/>
         <line class="vmline" x1="556" y1="285" x2="556" y2="314"/>
@@ -1911,7 +1938,7 @@
   var bgmBtn = document.getElementById('bgmBtn');
   var bgmPlaying = false;
   var bgmUserPaused = false;
-  /* 음량: bgm.mp3 파일 자체를 추가로 -14dB(음량 20%)로 낮춰 두었습니다(실측 약 -42 LUFS).
+  /* 음량: bgm.mp3 파일 자체를 -14dB(음량 20%)로 낮춘 뒤 한 번 더 절반(-6dB)으로 낮춰 두었습니다(실측 약 -49 LUFS).
      iOS Safari는 audio.volume을 무시하므로 파일 쪽 감쇠가 실제 음량을 정하고,
      volume이 정상 적용되는 브라우저에서 같은 감쇠가 두 번 걸리지 않도록 목표 볼륨을 1로 보정합니다. */
   var bgmVolume = 0.2;
