@@ -12,10 +12,27 @@
     if (document.documentElement) document.documentElement.scrollTop = 0;
     if (document.body) document.body.scrollTop = 0;
   }
+  /* 일부 모바일 브라우저는 load 뒤에야 복원하므로, 사용자가 직접 스크롤하기 전까지만 잠깐 재확인 */
+  var userMoved = false;
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { userMoved = true; }, { passive: true, capture: true });
+  });
+  function reassert() {
+    if (userMoved) return;
+    toTop();
+  }
+  function settle() {
+    reassert();
+    if (window.requestAnimationFrame) {
+      requestAnimationFrame(function () { reassert(); setTimeout(reassert, 120); });
+    } else {
+      setTimeout(reassert, 120);
+    }
+  }
   toTop();
-  document.addEventListener('DOMContentLoaded', toTop);
-  window.addEventListener('load', toTop);
-  window.addEventListener('pageshow', toTop);
+  document.addEventListener('DOMContentLoaded', function () { toTop(); settle(); });
+  window.addEventListener('load', settle);
+  window.addEventListener('pageshow', settle);
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
