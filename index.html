@@ -1458,15 +1458,15 @@
           .vm-name { font-family: 'Noto Serif KR', serif; font-weight: 500; fill: #2E2B27; }
           .vm-sub  { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #8C8781; }
           .vm-time { font-family: 'Pretendard Variable', Pretendard, sans-serif; font-weight: 600; fill: #9C896B; }
-          .vm-hint { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #B6B1A9; }
-          .vm-road { font-family: 'Noto Serif KR', serif; fill: #A99D89; }
-          .vm-ws   { font-family: 'Cormorant Garamond', 'Noto Serif KR', serif; font-weight: 600; fill: #9C896B; letter-spacing: 0.06em; }
+          .vm-hint { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #B7B2AA; }
+          .vm-road { font-family: 'Noto Serif KR', serif; fill: #AC9F8B; }
+          .vm-ws   { font-family: 'Cormorant Garamond', 'Noto Serif KR', serif; font-weight: 600; fill: #9C896B; letter-spacing: 0.05em; }
           .vm-badge { font-family: 'Pretendard Variable', Pretendard, sans-serif; font-weight: 700; }
         </style>
         <defs>
           <radialGradient id="vmHalo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#9C896B" stop-opacity="0.20"/>
-            <stop offset="45%" stop-color="#9C896B" stop-opacity="0.10"/>
+            <stop offset="0%" stop-color="#9C896B" stop-opacity="0.17"/>
+            <stop offset="50%" stop-color="#9C896B" stop-opacity="0.08"/>
             <stop offset="100%" stop-color="#9C896B" stop-opacity="0"/>
           </radialGradient>
         </defs>
@@ -1474,69 +1474,67 @@
         <rect width="620" height="520" fill="#FEFEFD"/>
 
         <!-- 도로 -->
-        <g fill="none" stroke="#EDEBE5" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M205 101 L105 277"/>
-          <path d="M495 266 L398 436"/>
-          <path d="M345 181 L250 348"/>
-          <path d="M200 33.0 L614 268"/>
-          <path d="M60 284.1 L430 495"/>
+        <g fill="none" stroke="#EDEBE5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M140 70 L55 225"/>
+          <path d="M250 10 L596 200"/>
+          <path d="M30 266 L350 442"/>
+          <path d="M470 20 L392 187"/>
         </g>
-        <path d="M6 92.4 L614 438.3" fill="none" stroke="#E7E3DC" stroke-width="25" stroke-linecap="round"/>
+        <path d="M24 100.7 L596 415.3" fill="none" stroke="#E6E2DB" stroke-width="24" stroke-linecap="round"/>
 
         <!-- 도보 경로 -->
-        <g fill="none" stroke="#9C896B" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7">
-          <path d="M160 180 L450 345"/>
-        </g>
-        <g fill="none" stroke="#9C896B" stroke-opacity="0.75" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M -7 -5.5 L 0 0 L -7 5.5" transform="translate(215 211.3) rotate(29.6)"/>
-          <path d="M -7 -5.5 L 0 0 L -7 5.5" transform="translate(405 319.4) rotate(209.6)"/>
+        <path d="M150 170 L450 335" fill="none" stroke="#9C896B" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"/>
+        <g fill="none" stroke="#9C896B" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M -7 -5.5 L 0 0 L -7 5.5" transform="translate(213 204.7) rotate(28.8)"/>
+          <path d="M -7 -5.5 L 0 0 L -7 5.5" transform="translate(392 303.1) rotate(208.8)"/>
         </g>
 
         <!-- 도로 이름 -->
-        <text class="vm-road" x="253" y="272" font-size="12.5" letter-spacing="3.5" text-anchor="middle" transform="rotate(29.6 253 272)">양화로</text>
+        <text class="vm-road" x="252" y="266" font-size="12.5" letter-spacing="4" text-anchor="middle" transform="rotate(28.8 252 266)">양화로</text>
 
         <!-- 방면 표시 -->
-        <g stroke="#C9C3B8" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M 56 96 L 46 86 M 46 86 L 51.5 86 M 46 86 L 46 91.5"/>
-          <path d="M 594 447 L 604 457 M 604 457 L 598.5 457 M 604 457 L 604 451.5"/>
+        <g stroke="#CCC6BB" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 60 92 L 50 82 M 50 82 L 55.5 82 M 50 82 L 50 87.5"/>
+          <path d="M 594 449 L 604 459 M 604 459 L 598.5 459 M 604 459 L 604 453.5"/>
         </g>
-        <text class="vm-hint" x="62" y="100" font-size="13" letter-spacing="0.4">홍익대 방면</text>
-        <text class="vm-hint" x="510" y="446" font-size="13" letter-spacing="0.4">망원동 방면</text>
+        <text class="vm-hint" x="66" y="96" font-size="12.5" letter-spacing="0.3">홍익대 방면</text>
+        <text class="vm-hint" x="508" y="448" font-size="12.5" letter-spacing="0.3">망원동 방면</text>
 
         <!-- 예식장 -->
         <g>
-          <circle cx="355" cy="332" r="31" fill="url(#vmHalo)"/>
-          <rect x="340" y="317" width="30" height="30" rx="7" fill="#FEFEFD" stroke="#9C896B" stroke-width="1.4"/>
-          <text class="vm-ws" x="355" y="336" font-size="10.5" text-anchor="middle">WS</text>
+          <circle cx="355" cy="330" r="36" fill="url(#vmHalo)"/>
+          <line x1="355" y1="297" x2="355" y2="312" stroke="#9C896B" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2.5 3.5" stroke-linecap="round"/>
+          <rect x="338" y="313" width="34" height="34" rx="8" fill="#FEFEFD" stroke="#9C896B" stroke-width="1.5"/>
+          <text class="vm-ws" x="355" y="334" font-size="11.5" text-anchor="middle">WS</text>
           <text class="vm-name" x="355" y="374" font-size="21" text-anchor="middle" letter-spacing="0.4">웨딩시그니처</text>
           <text class="vm-time" x="355" y="394" font-size="14" text-anchor="middle" letter-spacing="0.2">2F 트리니티홀</text>
         </g>
 
         <!-- 홍대입구역 -->
         <g>
-          <circle cx="160" cy="180" r="17" fill="#FEFEFD"/>
-          <path d="M 160 163 A 17 17 0 0 0 160 197" fill="none" stroke="#3CB44A" stroke-width="2.8"/>
-          <path d="M 160 163 A 17 17 0 0 1 160 197" fill="none" stroke="#0090D2" stroke-width="2.8"/>
-          <text class="vm-badge" x="153.2" y="184.7" font-size="13" fill="#3CB44A" text-anchor="middle">2</text>
-          <text class="vm-badge" x="167.6" y="184.4" font-size="12" fill="#0090D2" text-anchor="middle">공</text>
-          <text class="vm-sub" x="200" y="130" font-size="15" letter-spacing="0.1">2호선 · 공항철도</text>
-          <text class="vm-name" x="198" y="159" font-size="22" letter-spacing="0.2">홍대입구역</text>
-          <text class="vm-time" x="200" y="187" font-size="15">9번 출구 · 도보 15분</text>
+          <circle cx="150" cy="170" r="17" fill="#FEFEFD"/>
+          <path d="M 150 153 A 17 17 0 0 0 150 187" fill="none" stroke="#3CB44A" stroke-width="2.8"/>
+          <path d="M 150 153 A 17 17 0 0 1 150 187" fill="none" stroke="#0090D2" stroke-width="2.8"/>
+          <text class="vm-badge" x="143.4" y="174.6" font-size="13" fill="#3CB44A" text-anchor="middle">2</text>
+          <text class="vm-badge" x="157.8" y="174.2" font-size="11.5" fill="#0090D2" text-anchor="middle">공</text>
+          <text class="vm-sub" x="198" y="122" font-size="15" letter-spacing="0.1">2호선 · 공항철도</text>
+          <text class="vm-name" x="196" y="148" font-size="22" letter-spacing="0.2">홍대입구역</text>
+          <text class="vm-time" x="198" y="172" font-size="15">9번 출구 · 도보 15분</text>
         </g>
 
         <!-- 합정역 -->
         <g>
-          <circle cx="450" cy="345" r="17" fill="#FEFEFD"/>
-          <path d="M 450 328 A 17 17 0 0 0 450 362" fill="none" stroke="#3CB44A" stroke-width="2.8"/>
-          <path d="M 450 328 A 17 17 0 0 1 450 362" fill="none" stroke="#CD7C2F" stroke-width="2.8"/>
-          <text class="vm-badge" x="443.2" y="349.7" font-size="13" fill="#3CB44A" text-anchor="middle">2</text>
-          <text class="vm-badge" x="457.4" y="349.7" font-size="13" fill="#CD7C2F" text-anchor="middle">6</text>
-          <text class="vm-sub" x="480" y="318" font-size="15" letter-spacing="0.1">2호선 · 6호선</text>
-          <text class="vm-name" x="478" y="346" font-size="22" letter-spacing="0.2">합정역</text>
-          <text class="vm-time" x="480" y="388" font-size="15">2번 출구 · 도보 5분</text>
+          <circle cx="450" cy="335" r="17" fill="#FEFEFD"/>
+          <path d="M 450 318 A 17 17 0 0 0 450 352" fill="none" stroke="#3CB44A" stroke-width="2.8"/>
+          <path d="M 450 318 A 17 17 0 0 1 450 352" fill="none" stroke="#CD7C2F" stroke-width="2.8"/>
+          <text class="vm-badge" x="443.4" y="339.6" font-size="13" fill="#3CB44A" text-anchor="middle">2</text>
+          <text class="vm-badge" x="457.4" y="339.6" font-size="13" fill="#CD7C2F" text-anchor="middle">6</text>
+          <text class="vm-sub" x="480" y="300" font-size="15" letter-spacing="0.1">2호선 · 6호선</text>
+          <text class="vm-name" x="478" y="326" font-size="22" letter-spacing="0.2">합정역</text>
+          <text class="vm-time" x="550" y="414" font-size="15" text-anchor="end">2번 출구 · 도보 5분</text>
         </g>
 
-        <text class="vm-hint" x="310" y="500" font-size="11" text-anchor="middle" letter-spacing="0.3">※ 약도이므로 실제 축척과 다릅니다</text>
+        <text class="vm-hint" x="310" y="502" font-size="11" text-anchor="middle" letter-spacing="0.3">※ 약도이므로 실제 축척과 다릅니다</text>
       </svg>
       <figcaption class="map-caption"><b>웨딩시그니처 2F 트리니티홀</b><br>서울 마포구 양화로 87</figcaption>
     </figure>
