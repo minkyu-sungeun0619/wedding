@@ -700,6 +700,261 @@
     line-height: 1.7;
   }
 
+  /* ── 방명록 ── */
+  .gb-form {
+    text-align: left;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 18px 15px 16px;
+    margin: 0 0 22px;
+  }
+
+  .gb-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .gb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .gb-field-full { margin-top: 12px; }
+
+  .gb-label {
+    font-family: var(--serif-ko);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-indent: 0.12em;
+  }
+
+  /* iOS Safari 자동 확대 방지: 입력 글자를 16px 이상으로 고정 */
+  .gb-input {
+    width: 100%;
+    padding: 10px 11px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .gb-input::placeholder {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: #B4AFA7;
+    letter-spacing: 0.01em;
+  }
+
+  .gb-input:focus {
+    border-color: var(--line-gold);
+    background: #FFFFFF;
+  }
+
+  .gb-textarea {
+    min-height: 84px;
+    resize: none;
+    font-family: var(--serif-ko);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    padding: 11px 11px 8px;
+  }
+
+  .gb-count {
+    align-self: flex-end;
+    font-family: var(--serif-en);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+    font-variant-numeric: lining-nums;
+  }
+
+  .gb-submit {
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px 12px;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: #FDFCF9;
+    font-family: var(--serif-ko);
+    font-size: 13.5px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-indent: 0.1em;
+    cursor: pointer;
+    border-radius: 0;
+    transition: background 0.2s ease, opacity 0.2s ease;
+  }
+
+  .gb-submit:active { background: #8C7A5F; }
+  .gb-submit[disabled] { opacity: 0.55; cursor: default; }
+
+  .gb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .gb-state {
+    margin: 0;
+    padding: 24px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-family: var(--serif-ko);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--ink-mute);
+  }
+
+  .gb-state[hidden] { display: none; }
+
+  .gb-retry {
+    margin-top: 11px;
+    padding: 7px 15px;
+    border: 1px solid var(--line-gold);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    cursor: pointer;
+    border-radius: 0;
+  }
+
+  .gb-card {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 14px 15px 11px;
+    text-align: left;
+  }
+
+  .gb-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+
+  .gb-name {
+    font-family: var(--serif-ko);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .gb-date {
+    flex: none;
+    font-family: var(--serif-en);
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    color: var(--ink-mute);
+    font-variant-numeric: lining-nums;
+  }
+
+  .gb-msg {
+    margin: 0;
+    font-family: var(--serif-ko);
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.95;
+    color: var(--ink-soft);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .gb-card-foot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 7px;
+  }
+
+  .gb-del {
+    padding: 2px 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-mute);
+    font-family: var(--sans);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+  }
+
+  .gb-del:active,
+  .gb-del:hover {
+    color: var(--gold);
+    border-bottom-color: var(--line-gold);
+  }
+
+  .gb-del-box {
+    display: flex;
+    gap: 6px;
+    margin-top: 9px;
+  }
+
+  .gb-del-box[hidden] { display: none; }
+
+  .gb-del-box .gb-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 8px 10px;
+  }
+
+  .gb-del-ok,
+  .gb-del-cancel {
+    flex: none;
+    padding: 0 13px;
+    border: 1px solid var(--line-gold);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    cursor: pointer;
+    border-radius: 0;
+  }
+
+  .gb-del-ok {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: #FDFCF9;
+  }
+
+  .gb-del-ok[disabled] { opacity: 0.55; }
+  .gb-del-cancel { color: var(--ink-mute); }
+
+  .gb-more {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-family: var(--serif-ko);
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    border-radius: 0;
+  }
+
+  .gb-more:active { background: var(--gold-soft); }
+  .gb-more[hidden] { display: none; }
+
   /* ── Footer ── */
   .footer {
     padding: 40px 24px calc(34px + env(safe-area-inset-bottom));
@@ -1153,6 +1408,37 @@
     </div>
   </section>
 
+  <!-- 방명록 -->
+  <section class="section reveal" id="guestbook">
+    <p class="sec-en">Guestbook</p>
+    <h2 class="sec-ko">축하의 말씀</h2>
+    <div class="divider-line"></div>
+
+    <form class="gb-form" id="gbForm" novalidate>
+      <div class="gb-row">
+        <div class="gb-field">
+          <label class="gb-label" for="gbName">이름</label>
+          <input class="gb-input" id="gbName" name="name" type="text" maxlength="20" autocomplete="name" placeholder="성함" required>
+        </div>
+        <div class="gb-field">
+          <label class="gb-label" for="gbPw">비밀번호</label>
+          <input class="gb-input" id="gbPw" name="password" type="password" maxlength="20" autocomplete="off" placeholder="삭제할 때 필요해요" required>
+        </div>
+      </div>
+      <div class="gb-field gb-field-full">
+        <label class="gb-label" for="gbMsg">축하 메시지</label>
+        <textarea class="gb-input gb-textarea" id="gbMsg" name="message" maxlength="200" rows="3" placeholder="따뜻한 축하의 한마디를 남겨주세요" required></textarea>
+        <div class="gb-count"><span id="gbCount">0</span> / 200</div>
+      </div>
+      <button class="gb-submit" id="gbSubmit" type="submit">축하 메시지 남기기</button>
+    </form>
+
+    <div class="gb-list" id="gbList">
+      <p class="gb-state" id="gbState">축하 메시지를 불러오는 중…</p>
+    </div>
+    <button class="gb-more" id="gbMore" type="button" hidden>더 보기</button>
+  </section>
+
   <footer class="footer">
     <p class="footer-monogram">MINKYU &amp; SEONGEUN</p>
     <p class="footer-copy">2027. 06. 19 · WEDDING SIGNATURE</p>
@@ -1537,6 +1823,284 @@
   document.addEventListener('touchmove', function (e) {
     if (e.touches && e.touches.length > 1) e.preventDefault();
   }, { passive: false });
+
+  /* ─────────────────────────────────────────
+     방명록 (Google Apps Script Web App 연동)
+     GET  : 전체 목록
+     POST : { name, password, message } 추가 / { action:'delete', id, password } 삭제
+     응답의 사용자 글자는 항상 textContent로만 넣습니다 (XSS 방지).
+     ───────────────────────────────────────── */
+  var GB_URL = 'https://script.google.com/macros/s/AKfycbweBvnE--lGg-ZJNFqHKgwC5kGRYoOV1lLaLJ4Ob4dVuEGulvY4uWdAQoAmFMYngvVEzA/exec';
+  var GB_PAGE = 5;
+  var GB_LABEL = '축하 메시지 남기기';
+
+  var gbForm = document.getElementById('gbForm');
+  var gbName = document.getElementById('gbName');
+  var gbPw = document.getElementById('gbPw');
+  var gbMsg = document.getElementById('gbMsg');
+  var gbCount = document.getElementById('gbCount');
+  var gbSubmit = document.getElementById('gbSubmit');
+  var gbList = document.getElementById('gbList');
+  var gbState = document.getElementById('gbState');
+  var gbMore = document.getElementById('gbMore');
+
+  var gbItems = [];
+  var gbRendered = 0;
+  var gbPosting = false;
+
+  function gbRequest(url, opts) {
+    var ctrl = null;
+    var timer = 0;
+    if (window.AbortController) {
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    }
+    return fetch(url, opts).then(function (res) {
+      if (!res.ok) throw new Error('network');
+      return res.text();
+    }).then(function (text) {
+      clearTimeout(timer);
+      try { return JSON.parse(text); } catch (e) { throw new Error('format'); }
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function gbErrorText(err, fallback) {
+    if (err && err.message && err.message !== 'network' && err.message !== 'format') return err.message;
+    return fallback;
+  }
+
+  function gbSetState(text, canRetry) {
+    while (gbState.firstChild) gbState.removeChild(gbState.firstChild);
+    if (!text) { gbState.hidden = true; return; }
+    gbState.hidden = false;
+    gbState.appendChild(document.createTextNode(text));
+    if (canRetry) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gb-retry';
+      btn.textContent = '다시 불러오기';
+      btn.addEventListener('click', gbLoad);
+      gbState.appendChild(document.createElement('br'));
+      gbState.appendChild(btn);
+    }
+  }
+
+  function gbCard(item) {
+    var card = document.createElement('article');
+    card.className = 'gb-card';
+
+    var head = document.createElement('div');
+    head.className = 'gb-card-head';
+    var nameEl = document.createElement('span');
+    nameEl.className = 'gb-name';
+    nameEl.textContent = item.name || '';
+    var dateEl = document.createElement('span');
+    dateEl.className = 'gb-date';
+    dateEl.textContent = item.createdAt || '';
+    head.appendChild(nameEl);
+    head.appendChild(dateEl);
+
+    var msgEl = document.createElement('p');
+    msgEl.className = 'gb-msg';
+    msgEl.textContent = item.message || '';
+
+    var foot = document.createElement('div');
+    foot.className = 'gb-card-foot';
+    var delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'gb-del';
+    delBtn.textContent = '삭제';
+    foot.appendChild(delBtn);
+
+    var box = document.createElement('div');
+    box.className = 'gb-del-box';
+    box.hidden = true;
+
+    var pwInput = document.createElement('input');
+    pwInput.type = 'password';
+    pwInput.className = 'gb-input';
+    pwInput.maxLength = 20;
+    pwInput.autocomplete = 'off';
+    pwInput.placeholder = '비밀번호';
+    pwInput.setAttribute('aria-label', '삭제 비밀번호');
+
+    var okBtn = document.createElement('button');
+    okBtn.type = 'button';
+    okBtn.className = 'gb-del-ok';
+    okBtn.textContent = '확인';
+
+    var cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.className = 'gb-del-cancel';
+    cancelBtn.textContent = '취소';
+
+    box.appendChild(pwInput);
+    box.appendChild(okBtn);
+    box.appendChild(cancelBtn);
+
+    delBtn.addEventListener('click', function () {
+      box.hidden = false;
+      delBtn.style.display = 'none';
+      pwInput.value = '';
+      pwInput.focus();
+    });
+    cancelBtn.addEventListener('click', function () {
+      box.hidden = true;
+      delBtn.style.display = '';
+    });
+    okBtn.addEventListener('click', function () {
+      gbDelete(item, card, pwInput, okBtn);
+    });
+    pwInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        gbDelete(item, card, pwInput, okBtn);
+      }
+    });
+
+    card.appendChild(head);
+    card.appendChild(msgEl);
+    card.appendChild(foot);
+    card.appendChild(box);
+    return card;
+  }
+
+  function gbUpdateMore() {
+    var rest = gbItems.length - gbRendered;
+    if (rest > 0) {
+      gbMore.hidden = false;
+      gbMore.textContent = '더 보기 (' + rest + ')';
+    } else {
+      gbMore.hidden = true;
+    }
+  }
+
+  function gbFill() {
+    var end = Math.min(gbRendered + GB_PAGE, gbItems.length);
+    for (var i = gbRendered; i < end; i++) {
+      gbList.appendChild(gbCard(gbItems[i]));
+    }
+    gbRendered = end;
+    gbUpdateMore();
+  }
+
+  function gbLoad() {
+    gbMore.hidden = true;
+    gbSetState('축하 메시지를 불러오는 중…', false);
+    gbRequest(GB_URL + '?t=' + Date.now(), { method: 'GET', cache: 'no-store' }).then(function (data) {
+      if (!data || !data.ok || !Array.isArray(data.items)) throw new Error('format');
+      var old = gbList.querySelectorAll('.gb-card');
+      Array.prototype.forEach.call(old, function (c) { gbList.removeChild(c); });
+      gbItems = data.items;
+      gbRendered = 0;
+      if (!gbItems.length) {
+        gbSetState('첫 번째 축하 메시지를 남겨주세요.', false);
+        gbUpdateMore();
+        return;
+      }
+      gbSetState('', false);
+      gbFill();
+    }).catch(function () {
+      gbSetState('방명록을 불러오지 못했어요. 잠시 후 다시 불러와 주세요.', true);
+    });
+  }
+
+  function gbDelete(item, card, pwInput, okBtn) {
+    var pw = (pwInput.value || '').trim();
+    if (!pw) {
+      toast('비밀번호를 입력해 주세요');
+      pwInput.focus();
+      return;
+    }
+    if (okBtn.disabled) return;
+    okBtn.disabled = true;
+    okBtn.textContent = '확인 중';
+    gbRequest(GB_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'delete', id: item.id, password: pw })
+    }).then(function (data) {
+      if (!data || !data.ok) throw new Error((data && data.error) || '삭제하지 못했습니다.');
+      if (card.parentNode) card.parentNode.removeChild(card);
+      gbItems = gbItems.filter(function (x) { return String(x.id) !== String(item.id); });
+      gbRendered = Math.max(0, gbRendered - 1);
+      if (!gbItems.length) gbSetState('첫 번째 축하 메시지를 남겨주세요.', false);
+      gbUpdateMore();
+      toast('축하 메시지를 삭제했습니다');
+    }).catch(function (err) {
+      toast(gbErrorText(err, '삭제하지 못했어요. 잠시 후 다시 시도해 주세요'));
+      okBtn.disabled = false;
+      okBtn.textContent = '확인';
+    });
+  }
+
+  if (gbMsg) {
+    gbMsg.addEventListener('input', function () {
+      gbCount.textContent = String(gbMsg.value.length);
+    });
+  }
+
+  if (gbMore) {
+    gbMore.addEventListener('click', function () {
+      gbSetState('', false);
+      gbFill();
+    });
+  }
+
+  if (gbForm) {
+    gbForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (gbPosting) return;
+
+      var name = (gbName.value || '').trim();
+      var pw = (gbPw.value || '').trim();
+      var msg = (gbMsg.value || '').trim();
+
+      if (!name) { toast('이름을 입력해 주세요'); gbName.focus(); return; }
+      if (!pw) { toast('비밀번호를 입력해 주세요'); gbPw.focus(); return; }
+      if (!msg) { toast('축하 메시지를 입력해 주세요'); gbMsg.focus(); return; }
+
+      gbPosting = true;
+      gbSubmit.disabled = true;
+      gbSubmit.textContent = '남기는 중…';
+
+      gbRequest(GB_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ name: name, password: pw, message: msg })
+      }).then(function (data) {
+        if (!data || !data.ok) throw new Error((data && data.error) || '축하 메시지를 남기지 못했습니다.');
+        var item = data.item;
+        if (!item || !item.id) {
+          gbLoad();
+        } else {
+          var exists = gbItems.some(function (x) { return String(x.id) === String(item.id); });
+          if (!exists) {
+            gbItems.unshift(item);
+            gbSetState('', false);
+            gbList.insertBefore(gbCard(item), gbState.nextSibling);
+            gbRendered += 1;
+            gbUpdateMore();
+          }
+        }
+        gbForm.reset();
+        gbCount.textContent = '0';
+        toast('축하 메시지를 남겼습니다');
+      }).catch(function (err) {
+        toast(gbErrorText(err, '남기지 못했어요. 잠시 후 다시 시도해 주세요'));
+      }).then(function () {
+        gbPosting = false;
+        gbSubmit.disabled = false;
+        gbSubmit.textContent = GB_LABEL;
+      });
+    });
+  }
+
+  if (gbForm) gbLoad();
 
   /* ── 스크롤 등장 효과 ── */
   var reveals = document.querySelectorAll('.reveal');
