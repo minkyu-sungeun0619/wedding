@@ -12,25 +12,24 @@
     if (document.documentElement) document.documentElement.scrollTop = 0;
     if (document.body) document.body.scrollTop = 0;
   }
-  /* 일부 모바일 브라우저는 load 뒤에야 복원하므로, 사용자가 직접 스크롤하기 전까지만 잠깐 재확인 */
+  /* 일부 모바일 브라우저는 load·복원 뒤에야 위치를 되돌리므로 잠깐 재확인.
+     사용자가 직접 스크롤을 시작하면(터치·휠·키) 즉시 손을 뗍니다. */
   var userMoved = false;
   ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) {
     window.addEventListener(ev, function () { userMoved = true; }, { passive: true, capture: true });
   });
-  function reassert() {
-    if (userMoved) return;
-    toTop();
-  }
   function settle() {
-    reassert();
+    userMoved = false;
+    toTop();
     if (window.requestAnimationFrame) {
-      requestAnimationFrame(function () { reassert(); setTimeout(reassert, 120); });
-    } else {
-      setTimeout(reassert, 120);
+      requestAnimationFrame(function () { if (!userMoved) toTop(); });
     }
+    [120, 320].forEach(function (ms) {
+      setTimeout(function () { if (!userMoved) toTop(); }, ms);
+    });
   }
   toTop();
-  document.addEventListener('DOMContentLoaded', function () { toTop(); settle(); });
+  document.addEventListener('DOMContentLoaded', settle);
   window.addEventListener('load', settle);
   window.addEventListener('pageshow', settle);
 })();
