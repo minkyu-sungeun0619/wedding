@@ -559,6 +559,8 @@
     margin: 0 0 12px;
     border: 1px solid var(--line);
     background: var(--paper);
+    border-radius: 14px;
+    overflow: hidden;
     padding: 10px 10px 0;
   }
 
@@ -1134,7 +1136,9 @@
   .lightbox {
     position: fixed;
     inset: 0;
-    background: rgba(12, 10, 9, 0.985);
+    background: rgba(252, 251, 249, 0.92);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
     display: none;
     z-index: 100;
   }
@@ -1173,28 +1177,41 @@
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 2px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
     user-select: none;
     -webkit-user-drag: none;
   }
 
   .lb-close {
     position: absolute;
-    top: calc(12px + env(safe-area-inset-top));
-    right: 12px;
-    width: 38px;
-    height: 38px;
+    top: calc(10px + env(safe-area-inset-top));
+    right: 10px;
+    width: 44px;
+    height: 44px;
     padding: 0;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #F2EDE4;
-    font-family: var(--sans);
-    font-size: 19px;
-    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    color: #3A3632;
     cursor: pointer;
-    border-radius: 0;
+    border-radius: 50%;
     z-index: 2;
+    transition: background 0.2s ease;
   }
+
+  .lb-close svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+    opacity: 0.62;
+    transition: opacity 0.2s ease;
+  }
+
+  .lb-close:hover, .lb-close:active { background: rgba(58, 54, 50, 0.055); }
+  .lb-close:hover svg, .lb-close:active svg { opacity: 0.95; }
 
   .lb-count {
     position: absolute;
@@ -1204,7 +1221,7 @@
     font-family: var(--serif-en);
     font-size: 12px;
     letter-spacing: 0.14em;
-    color: rgba(242, 237, 228, 0.72);
+    color: #3A3632;
     pointer-events: none;
   }
 
@@ -1338,10 +1355,10 @@
     <div class="divider-line"></div>
 
     <p class="poem">
-      서로의 계절을 나란히 걸어온 두 사람이<br>
-      이제 한 마음으로 새로운 날을 시작하려 합니다.<br><br>
-      바쁘신 중에도 자리하시어<br>
-      따뜻한 축복으로 함께해 주시면<br>
+      평생을 함께하고 싶은 사람을 만나<br>
+      이제 하나의 가정을 이루려 합니다.<br><br>
+      바쁘신 가운데 귀한 걸음으로<br>
+      저희의 새로운 시작을 축복해 주시면<br>
       더없는 기쁨으로 간직하겠습니다.
     </p>
 
@@ -1439,81 +1456,103 @@
         <title id="mapTitle">웨딩시그니처 약도</title>
         <desc id="mapDesc">양화로를 따라 서쪽에 합정역, 동쪽에 홍대입구역이 있고 그 사이 도로 북측에 웨딩시그니처가 있습니다.</desc>
         <style>
-          .vmbg { fill: #FEFEFD; }
-          .vmroad { fill: #EAEAE7; }
-          .vmdash { stroke: #FEFEFD; stroke-width: 2.2; fill: none; }
-          .vmblock { fill: #F5F5F4; stroke: #E8E8E3; stroke-width: 1; }
-          .vmvenue { fill: #F2F1EC; stroke: #C2B096; stroke-width: 1.6; }
-          .vmname { font-family: 'Noto Serif KR', serif; font-weight: 500; fill: #2A2825; }
-          .vmsub { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #6B6862; }
+          .vmname { font-family: 'Noto Serif KR', serif; font-weight: 500; fill: #2E2B27; }
+          .vmsub  { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #7F7A72; }
           .vmtime { font-family: 'Pretendard Variable', Pretendard, sans-serif; font-weight: 600; fill: #9C896B; }
-          .vmtiny { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #938F88; }
-          .vmhalo { paint-order: stroke; stroke: #FEFEFD; stroke-width: 4.5; stroke-linejoin: round; }
-          .vmhalo-road { paint-order: stroke; stroke: #EAEAE7; stroke-width: 5; stroke-linejoin: round; }
-          .vmcbox { fill: #FEFEFD; stroke: #DDDCD7; stroke-width: 1; }
-          .vmroadname { font-family: 'Noto Serif KR', serif; fill: #8C877F; }
-          .vmline { stroke: #C2B096; stroke-width: 1.2; fill: none; }
+          .vmmute { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #9B968E; }
+          .vmroadname { font-family: 'Noto Serif KR', serif; fill: #8B867E; }
+          .vmhalo-road { paint-order: stroke; stroke: #E9E7E1; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
         </style>
 
-        <rect class="vmbg" width="620" height="540"/>
+        <defs>
+          <filter id="vmBlur8" x="-45%" y="-45%" width="190%" height="190%">
+            <feGaussianBlur stdDeviation="8"/>
+          </filter>
+          <filter id="vmBlur5" x="-45%" y="-45%" width="190%" height="190%">
+            <feGaussianBlur stdDeviation="5"/>
+          </filter>
+        </defs>
 
-        <!-- 도로 -->
-        <rect class="vmroad" x="118" y="0" width="40" height="540"/>
-        <rect class="vmroad" x="400" y="0" width="40" height="540"/>
-        <rect class="vmroad" x="0" y="250" width="620" height="46"/>
-        <line class="vmdash" x1="138" y1="0" x2="138" y2="540" stroke-dasharray="12 14"/>
-        <line class="vmdash" x1="420" y1="0" x2="420" y2="540" stroke-dasharray="12 14"/>
-        <line class="vmdash" x1="0" y1="273" x2="620" y2="273" stroke-dasharray="12 14"/>
+        <!-- 도로 바탕: 블록 사이로 도로가 드러나고, 블록 모서리를 둥글게 깎아 길모퉁이가 부드럽게 휩니다 -->
+        <rect width="620" height="540" fill="#E9E7E1"/>
 
         <!-- 블록 -->
-        <rect class="vmblock" x="24" y="36" width="80" height="104"/>
-        <rect class="vmblock" x="176" y="40" width="30" height="110"/>
-        <rect class="vmblock" x="352" y="40" width="30" height="110"/>
-        <rect class="vmblock" x="470" y="36" width="90" height="60"/>
-        <rect class="vmblock" x="24" y="466" width="80" height="58"/>
-        <rect class="vmblock" x="476" y="466" width="120" height="58"/>
-
-        <!-- 예식장 -->
-        <rect class="vmvenue" x="214" y="170" width="130" height="58"/>
-        <path d="M279 112c-10.6 0-19.2 8.5-19.2 19 0 14.3 19.2 39 19.2 39s19.2-24.7 19.2-39c0-10.5-8.6-19-19.2-19z" fill="#9C896B"/>
-        <circle cx="279" cy="132" r="6.6" fill="#FEFEFD"/>
-        <text class="vmname" x="279" y="196" font-size="18" text-anchor="middle" letter-spacing="0.4">웨딩시그니처</text>
-        <text class="vmtime" x="279" y="217" font-size="13" text-anchor="middle">2F 트리니티홀</text>
-        <path d="M264 228 H294" stroke="#9C896B" stroke-width="3"/>
-        <text class="vmtiny vmhalo" x="279" y="247" font-size="14" text-anchor="middle">정문</text>
-
-        <!-- 합정역 -->
-        <circle cx="72" cy="273" r="11.5" fill="#FEFEFD" stroke="#9C896B" stroke-width="2.4"/>
-        <circle cx="72" cy="273" r="4" fill="#9C896B"/>
-        <rect class="vmcbox" x="8" y="314" width="184" height="128" rx="1.5"/>
-        <line class="vmline" x1="72" y1="285" x2="72" y2="314"/>
-        <text class="vmname" x="100" y="346" font-size="24" text-anchor="middle">합정역</text>
-        <text class="vmsub" x="100" y="374" font-size="15.5" text-anchor="middle">2호선 · 6호선</text>
-        <text class="vmsub" x="100" y="398" font-size="15.5" text-anchor="middle">2번 출구</text>
-        <text class="vmtime" x="100" y="426" font-size="18" text-anchor="middle">도보 5분</text>
-
-        <!-- 홍대입구역 -->
-        <circle cx="556" cy="273" r="11.5" fill="#FEFEFD" stroke="#9C896B" stroke-width="2.4"/>
-        <circle cx="556" cy="273" r="4" fill="#9C896B"/>
-        <rect class="vmcbox" x="428" y="314" width="184" height="128" rx="1.5"/>
-        <line class="vmline" x1="556" y1="285" x2="556" y2="314"/>
-        <text class="vmname" x="520" y="346" font-size="24" text-anchor="middle">홍대입구역</text>
-        <text class="vmsub" x="520" y="374" font-size="15" text-anchor="middle">2호선 · 공항철도</text>
-        <text class="vmsub" x="520" y="398" font-size="15" text-anchor="middle">경의중앙선 · 9번 출구</text>
-        <text class="vmtime" x="520" y="426" font-size="18" text-anchor="middle">도보 15분</text>
-
-        <!-- 도로 이름 -->
-        <text class="vmtiny vmhalo" x="138" y="242" font-size="14" text-anchor="middle">합정사거리</text>
-        <text class="vmtiny vmhalo" x="420" y="242" font-size="14" text-anchor="middle">서교동사거리</text>
-        <text class="vmroadname vmhalo-road" x="348" y="278" font-size="16" text-anchor="middle" letter-spacing="3">양화로</text>
-
-        <!-- 나침반 -->
-        <g opacity="0.6">
-          <path d="M590 26 L597 52 L590 45.5 L583 52 Z" fill="#9C896B"/>
-          <text x="590" y="70" font-size="12" text-anchor="middle" fill="#9C896B" style="font-family:'Pretendard Variable',Pretendard,sans-serif;">N</text>
+        <g fill="#F5F4EF">
+          <rect x="16" y="16" width="84" height="120" rx="16"/>
+          <rect x="16" y="152" width="84" height="88" rx="16"/>
+          <rect x="138" y="16" width="304" height="224" rx="18"/>
+          <rect x="480" y="16" width="124" height="96" rx="18"/>
+          <rect x="480" y="128" width="124" height="112" rx="18"/>
+        </g>
+        <g fill="#F1F0EA">
+          <rect x="16" y="286" width="84" height="226" rx="16"/>
+          <rect x="138" y="286" width="150" height="226" rx="18"/>
+          <rect x="302" y="286" width="140" height="226" rx="18"/>
+          <rect x="480" y="286" width="124" height="104" rx="18"/>
+          <rect x="480" y="406" width="124" height="106" rx="18"/>
         </g>
 
-        <text class="vmtiny" x="16" y="524" font-size="13">※ 약도이므로 실제 축척과 다릅니다</text>
+        <!-- 도로 중심선 -->
+        <g stroke="#FDFCFA" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="9 13" opacity="0.85">
+          <path d="M0 263 H620"/>
+          <path d="M119 0 V540"/>
+          <path d="M461 0 V540"/>
+        </g>
+
+        <!-- 양화로 -->
+        <text class="vmroadname vmhalo-road" x="290" y="269" font-size="15" text-anchor="middle" letter-spacing="6">양화로</text>
+
+        <!-- 예식장 -->
+        <g>
+          <rect x="200" y="134" width="180" height="96" rx="26" fill="#9C896B" opacity="0.13" filter="url(#vmBlur8)"/>
+          <rect x="212" y="138" width="156" height="86" rx="22" fill="#7E6E58" opacity="0.13" filter="url(#vmBlur5)"/>
+          <rect x="208" y="132" width="164" height="90" rx="20" fill="#FDFBF5" stroke="#DBCDB3" stroke-width="1.2"/>
+          <circle cx="290" cy="152" r="14" fill="#9C896B" opacity="0.10"/>
+          <path d="M290 139.5c-4.7 0-8.4 3.8-8.4 8.4 0 6 8.4 13.6 8.4 13.6s8.4-7.6 8.4-13.6c0-4.6-3.8-8.4-8.4-8.4z" fill="#9C896B"/>
+          <circle cx="290" cy="147.8" r="2.9" fill="#FDFBF5"/>
+          <text class="vmname" x="290" y="190" font-size="17" text-anchor="middle" letter-spacing="0.6">웨딩시그니처</text>
+          <text class="vmtime" x="290" y="209" font-size="11.5" text-anchor="middle">2F 트리니티홀</text>
+        </g>
+
+        <!-- 합정역 -->
+        <g>
+          <line x1="119" y1="271" x2="119" y2="300" stroke="#C6B69A" stroke-width="1" stroke-dasharray="2 4" stroke-linecap="round"/>
+          <circle cx="119" cy="263" r="8.5" fill="#FDFCFA" stroke="#B9A582" stroke-width="1.4"/>
+          <circle cx="119" cy="263" r="3" fill="#B9A582"/>
+
+          <rect x="44" y="303" width="150" height="42" rx="21" fill="#7E6E58" opacity="0.10" filter="url(#vmBlur5)"/>
+          <rect x="44" y="300" width="150" height="42" rx="21" fill="#FDFCFA" stroke="#E1D7C3" stroke-width="1"/>
+          <circle cx="84" cy="321" r="4.5" fill="#3CB44A"/>
+          <circle cx="100" cy="321" r="4.5" fill="#CD7C2F"/>
+          <text class="vmname" x="112" y="327" font-size="16" letter-spacing="0.3">합정역</text>
+
+          <text class="vmsub" x="119" y="360" font-size="10.5" text-anchor="middle" letter-spacing="0.2">2호선 · 6호선</text>
+          <text class="vmtime" x="119" y="378" font-size="11" text-anchor="middle" letter-spacing="0.1">2번 출구에서 도보 5분</text>
+        </g>
+
+        <!-- 홍대입구역 -->
+        <g>
+          <line x1="461" y1="271" x2="461" y2="300" stroke="#C6B69A" stroke-width="1" stroke-dasharray="2 4" stroke-linecap="round"/>
+          <circle cx="461" cy="263" r="8.5" fill="#FDFCFA" stroke="#B9A582" stroke-width="1.4"/>
+          <circle cx="461" cy="263" r="3" fill="#B9A582"/>
+
+          <rect x="376" y="303" width="170" height="42" rx="21" fill="#7E6E58" opacity="0.10" filter="url(#vmBlur5)"/>
+          <rect x="376" y="300" width="170" height="42" rx="21" fill="#FDFCFA" stroke="#E1D7C3" stroke-width="1"/>
+          <circle cx="412" cy="321" r="4.5" fill="#3CB44A"/>
+          <circle cx="428" cy="321" r="4.5" fill="#0090D2"/>
+          <text class="vmname" x="440" y="326.5" font-size="15.5" letter-spacing="0.2">홍대입구역</text>
+
+          <text class="vmsub" x="461" y="360" font-size="10.5" text-anchor="middle" letter-spacing="0.2">2호선 · 공항철도</text>
+          <text class="vmtime" x="461" y="378" font-size="11" text-anchor="middle" letter-spacing="0.1">9번 출구에서 도보 15분</text>
+        </g>
+
+        <!-- 나침반 -->
+        <g opacity="0.5">
+          <path d="M588 28 L594 50 L588 44 L582 50 Z" fill="#9C896B"/>
+          <text x="588" y="65" font-size="10.5" text-anchor="middle" fill="#9C896B" letter-spacing="1" style="font-family:'Pretendard Variable',Pretendard,sans-serif;">N</text>
+        </g>
+
+        <text class="vmmute" x="310" y="531" font-size="10" text-anchor="middle">※ 약도이므로 실제 축척과 다릅니다</text>
       </svg>
       <figcaption class="map-caption"><b>웨딩시그니처 2F 트리니티홀</b><br>서울 마포구 양화로 87</figcaption>
     </figure>
@@ -1634,7 +1673,11 @@
     <div class="lb-slide"><img src="photo8.jpg" alt="웨딩 사진 8"></div>
     <div class="lb-slide"><img src="photo9.jpg" alt="웨딩 사진 9"></div>
   </div>
-  <button class="lb-close" id="lbClose" type="button" aria-label="사진 크게 보기 닫기">×</button>
+  <button class="lb-close" id="lbClose" type="button" aria-label="사진 크게 보기 닫기">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M6.6 6.6 L17.4 17.4 M17.4 6.6 L6.6 17.4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+    </svg>
+  </button>
   <div class="lb-count" id="lbCount">1 / 9</div>
 </div>
 
@@ -2313,15 +2356,18 @@
      GET  : 응답의 pageLikes(숫자) — 없으면 버튼을 숨깁니다(구버전 스크립트 대비)
      POST : { action:'like_page', delta: 1 | -1 }
      한 기기에서 한 번만: localStorage 'wedding_liked'
+     누르는 즉시 화면을 먼저 바꾸고(낙관적 UI), 서버 저장은 뒤에서 따라붙습니다.
      ───────────────────────────────────────── */
   var LIKE_KEY = 'wedding_liked';
   var likeWrap = document.getElementById('likeWrap');
   var likeBtn = document.getElementById('likeBtn');
   var likeHeart = likeBtn ? likeBtn.querySelector('.like-heart') : null;
   var likeCountEl = document.getElementById('likeCount');
-  var likeLiked = false;
-  var likeValue = 0;
-  var likeBusy = false;
+  var likeLiked = false;        /* 화면에 보이는 내 선택 */
+  var likeServerLiked = false;  /* 서버에 저장된 내 선택 */
+  var likeServer = 0;           /* 서버가 알려 준 총 개수 */
+  var likePending = 0;          /* 아직 서버에 못 보낸 delta 합계 */
+  var likeSending = false;
 
   function likeStored() {
     try { return window.localStorage.getItem(LIKE_KEY) === '1'; } catch (e) { return false; }
@@ -2334,12 +2380,19 @@
     } catch (e) {}
   }
 
+  /* 화면 숫자 = 서버 총계 + (내 선택 - 서버에 반영된 내 선택) */
+  function likeShown() {
+    var v = likeServer + (likeLiked ? 1 : 0) - (likeServerLiked ? 1 : 0);
+    return Math.max(0, v);
+  }
+
   function likePaint() {
     if (!likeBtn) return;
+    var v = likeShown();
     likeBtn.setAttribute('aria-pressed', likeLiked ? 'true' : 'false');
-    likeBtn.setAttribute('aria-label', (likeLiked ? '축하해요 취소' : '축하해요') + ' ' + likeValue + '명');
-    likeBtn.setAttribute('data-count', String(likeValue));
-    if (likeCountEl) likeCountEl.textContent = String(likeValue);
+    likeBtn.setAttribute('aria-label', (likeLiked ? '축하해요 취소' : '축하해요') + ' ' + v + '명');
+    likeBtn.setAttribute('data-count', String(v));
+    if (likeCountEl) likeCountEl.textContent = String(v);
   }
 
   /* 서버 응답의 pageLikes로 맞춥니다. 숫자가 아니면(구버전) 버튼을 감춥니다. */
@@ -2348,45 +2401,61 @@
       if (likeWrap) likeWrap.hidden = true;
       return;
     }
-    likeValue = Math.max(0, Math.round(n));
+    likeServer = Math.max(0, Math.round(n));
+    likeServerLiked = likeLiked;
     if (likeWrap) likeWrap.hidden = false;
     likePaint();
   }
 
-  function likeToggle() {
-    if (likeBusy || !likeBtn) return;
-    likeBusy = true;
-    likeBtn.disabled = true;
-    var delta = likeLiked ? -1 : 1;
+  /* 대기 중인 delta를 한 묶음으로 보냅니다. 연타하면 하나로 합쳐 보냅니다. */
+  function likeFlush() {
+    if (likeSending || likePending === 0) return;
+    var batch = likePending;
+    var intent = likeLiked;
+    likePending = 0;
+    likeSending = true;
     gbRequest(GB_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'like_page', delta: delta })
+      body: JSON.stringify({ action: 'like_page', delta: batch })
     }).then(function (data) {
       if (!data || !data.ok || typeof data.pageLikes !== 'number') {
         throw new Error((data && data.error) || 'like');
       }
-      likeLiked = (delta === 1);
-      likeStore(likeLiked);
-      likeValue = Math.max(0, Math.round(data.pageLikes));
+      likeServer = Math.max(0, Math.round(data.pageLikes));
+      likeServerLiked = intent;
       likePaint();
-      if (likeLiked) {
-        if (likeHeart) {
-          likeHeart.classList.remove('pulse');
-          void likeHeart.offsetWidth;
-          likeHeart.classList.add('pulse');
-        }
-        toast('따뜻한 축하 감사합니다');
-      } else {
-        toast('축하를 잠시 내려놓았습니다');
-      }
     }).catch(function () {
+      /* 실제로 저장에 실패했을 때만 서버에 저장된 상태로 되돌립니다 */
+      likePending = 0;
+      likeLiked = likeServerLiked;
+      likeStore(likeLiked);
       likePaint();
       toast('좋아요를 저장하지 못했어요. 잠시 후 다시 시도해 주세요');
     }).then(function () {
-      likeBusy = false;
-      likeBtn.disabled = false;
+      likeSending = false;
+      if (likePending !== 0) likeFlush();
     });
+  }
+
+  function likeToggle() {
+    if (!likeBtn) return;
+    /* 즉시 반응: 서버 응답(1.5~2초)을 기다리지 않고 바로 반영합니다 */
+    likeLiked = !likeLiked;
+    likeStore(likeLiked);
+    likePending += likeLiked ? 1 : -1;
+    likePaint();
+    if (likeLiked) {
+      if (likeHeart) {
+        likeHeart.classList.remove('pulse');
+        void likeHeart.offsetWidth;
+        likeHeart.classList.add('pulse');
+      }
+      toast('따뜻한 축하 감사합니다');
+    } else {
+      toast('축하를 잠시 내려놓았습니다');
+    }
+    likeFlush();
   }
 
   if (likeBtn) {
