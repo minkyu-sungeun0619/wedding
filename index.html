@@ -74,8 +74,10 @@
     --surface: #F5F5F4;
     --ink: #22201E;
     --ink-soft: #55524D;
-    --ink-mute: #8C8781;
+    --ink-mute: #6F6A64;
     --gold: #9C896B;
+    /* 작은 정보성 글씨용 골드(대비 5.0:1) — 테두리·장식에는 --gold를 그대로 씁니다 */
+    --gold-ink: #7F6C4E;
     --gold-soft: rgba(156, 137, 107, 0.10);
     --line: rgba(34, 32, 30, 0.085);
     --line-gold: rgba(156, 137, 107, 0.30);
@@ -499,7 +501,7 @@
     font-size: 11.5px;
     font-weight: 500;
     letter-spacing: 0.16em;
-    color: var(--gold);
+    color: var(--gold-ink);
     margin: 0 0 9px;
     text-indent: 0.16em;
   }
@@ -578,6 +580,10 @@
     color: inherit;
     text-decoration: none;
     border-bottom: 1px solid var(--line-gold);
+    /* 15px 높이의 tel: 링크를 누르기 쉽게 (레이아웃 크기는 그대로) */
+    display: inline-block;
+    padding: 9px 6px;
+    margin: -9px -6px;
   }
 
   .addr-row {
@@ -588,12 +594,12 @@
 
   /* ── 약도 ── */
   .map-figure {
-    margin: 0 0 12px;
+    margin: 0 -16px 12px;
     border: 1px solid var(--line);
     background: var(--paper);
     border-radius: 14px;
     overflow: hidden;
-    padding: 10px 10px 0;
+    padding: 8px 6px 0;
   }
 
   .venue-map {
@@ -602,9 +608,18 @@
     height: auto;
   }
 
+  .map-note {
+    margin: 5px 4px 0;
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: #8A857E;
+    text-align: right;
+  }
+
   .map-caption {
     display: block;
-    margin: 8px -10px 0;
+    margin: 9px -6px 0;
     padding: 9px 8px 10px;
     border-top: 1px solid var(--line);
     font-size: 10.5px;
@@ -666,7 +681,7 @@
     font-family: var(--serif-ko);
     font-size: 12px;
     font-weight: 500;
-    color: var(--gold);
+    color: var(--gold-ink);
     margin-bottom: 4px;
     letter-spacing: 0.06em;
   }
@@ -807,7 +822,7 @@
 
   .copy-btn {
     flex: none;
-    padding: 8px 11px;
+    padding: 11px 12px;
     border: 1px solid var(--line-gold);
     background: var(--paper);
     color: var(--ink-soft);
@@ -833,9 +848,14 @@
   .like-wrap {
     margin: 2px 0 20px;
     text-align: center;
+    /* 서버 응답을 기다리는 동안에도 버튼 자리를 비워 아래 폼이 밀리지 않게 합니다 */
+    min-height: 38px;
   }
 
   .like-wrap[hidden] { display: none; }
+
+  /* 구버전 스크립트(pageLikes 없음)일 때: 자리는 지키고 버튼만 감춥니다 */
+  .like-wrap.is-off { visibility: hidden; }
 
   .like-btn {
     display: inline-flex;
@@ -924,7 +944,7 @@
     font-size: 11px;
     font-weight: 400;
     letter-spacing: 0.12em;
-    color: var(--gold);
+    color: var(--gold-ink);
     text-indent: 0.12em;
   }
 
@@ -949,7 +969,7 @@
   .gb-input::placeholder {
     font-family: var(--sans);
     font-size: 13px;
-    color: #B4AFA7;
+    color: #8C8781;
     letter-spacing: 0.01em;
   }
 
@@ -1080,13 +1100,16 @@
   }
 
   .gb-del {
-    padding: 2px 0;
+    /* 보이는 글씨는 그대로, 누를 수 있는 영역만 넓힙니다(약 40×39px) */
+    padding: 10px 9px;
+    margin: -8px -9px -8px 0;
     border: 0;
     border-bottom: 1px solid transparent;
     background: transparent;
     color: var(--ink-mute);
     font-family: var(--sans);
-    font-size: 10.5px;
+    font-size: 11px;
+    line-height: 1.7;
     letter-spacing: 0.06em;
     cursor: pointer;
   }
@@ -1493,14 +1516,14 @@
     <figure class="map-figure">
       <svg class="venue-map" viewBox="0 0 620 520" role="img" aria-labelledby="mapTitle mapDesc">
         <title id="mapTitle">웨딩시그니처 약도</title>
-        <desc id="mapDesc">양화로를 따라 왼쪽 위에 홍대입구역, 오른쪽 아래에 합정역이 있고, 두 역 사이 양화로 남서쪽에 웨딩시그니처가 있습니다.</desc>
+        <desc id="mapDesc">양화로를 따라 왼쪽 위에 홍대입구역 1번 출구, 오른쪽 아래에 합정역 2번 출구가 있고, 두 역 사이 양화로 남서쪽에 웨딩시그니처가 있습니다.</desc>
         <style>
           .vm-name { font-family: 'Noto Serif KR', serif; font-weight: 500; fill: #2E2B27; }
-          .vm-sub  { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #8C8781; }
-          .vm-time { font-family: 'Pretendard Variable', Pretendard, sans-serif; font-weight: 600; fill: #9C896B; }
-          .vm-hint { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #B7B2AA; }
-          .vm-road { font-family: 'Noto Serif KR', serif; fill: #9C896B; }
-          .vm-ws   { font-family: 'Cormorant Garamond', 'Noto Serif KR', serif; font-weight: 600; fill: #9C896B; letter-spacing: 0.05em; }
+          .vm-sub  { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #6F6A64; }
+          .vm-time { font-family: 'Pretendard Variable', Pretendard, sans-serif; font-weight: 600; fill: #7F6C4E; }
+          .vm-hint { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #8A857E; }
+          .vm-road { font-family: 'Noto Serif KR', serif; fill: #8A7758; }
+          .vm-ws   { font-family: 'Cormorant Garamond', 'Noto Serif KR', serif; font-weight: 600; fill: #7F6C4E; letter-spacing: 0.05em; }
           .vm-badge { font-family: 'Pretendard Variable', Pretendard, sans-serif; font-weight: 700; }
         </style>
         <defs>
@@ -1515,67 +1538,66 @@
 
         <!-- 도로 -->
         <g fill="none" stroke="#EFEDE8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M140 70 L55 225"/>
-          <path d="M250 10 L596 200"/>
-          <path d="M30 266 L350 442"/>
-          <path d="M462 26 L398 172"/>
+          <path d="M30 60 L96 140"/>
+          <path d="M480 20 L606 96"/>
+          <path d="M470 130 L606 200"/>
+          <path d="M24 300 L150 424"/>
         </g>
-        <path d="M24 100.7 L596 415.3" fill="none" stroke="#E8E4DD" stroke-width="22" stroke-linecap="round"/>
+        <path d="M20 98 L600 428" fill="none" stroke="#E8E4DD" stroke-width="22" stroke-linecap="round"/>
 
         <!-- 도보 경로 -->
-        <path d="M150 170 L450 335" fill="none" stroke="#9C896B" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"/>
-        <g fill="#9C896B" fill-opacity="0.55">
-          <path d="M -1.5 -4.4 L 5.2 0 L -1.5 4.4 Z" transform="translate(210 203.0) rotate(28.8)"/>
-          <path d="M -1.5 -4.4 L 5.2 0 L -1.5 4.4 Z" transform="translate(396 305.3) rotate(208.8)"/>
+        <path d="M150 172 L460 348" fill="none" stroke="#9C896B" stroke-opacity="0.5" stroke-width="2.9" stroke-linecap="round" stroke-dasharray="8 8"/>
+        <g fill="#9C896B" fill-opacity="0.6">
+          <path d="M -1.7 -5 L 5.9 0 L -1.7 5 Z" transform="translate(212 207.2) rotate(29.6)"/>
+          <path d="M -1.7 -5 L 5.9 0 L -1.7 5 Z" transform="translate(398 312.8) rotate(209.6)"/>
         </g>
 
         <!-- 도로 이름 -->
-        <text class="vm-road" x="238" y="272" font-size="13" letter-spacing="5" text-anchor="middle" transform="rotate(28.8 238 272)">양화로</text>
+        <text class="vm-road" x="210" y="250" font-size="18" letter-spacing="5" text-anchor="middle" transform="rotate(29.6 210 250)">양화로</text>
 
         <!-- 방면 표시 -->
-        <g stroke="#CCC6BB" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M 60 92 L 50 82 M 50 82 L 55.5 82 M 50 82 L 50 87.5"/>
+        <g stroke="#CCC6BB" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 60 78 L 50 68 M 50 68 L 55.5 68 M 50 68 L 50 73.5"/>
           <path d="M 598 471 L 608 481 M 608 481 L 602.5 481 M 608 481 L 608 475.5"/>
         </g>
-        <text class="vm-hint" x="66" y="96" font-size="12.5" letter-spacing="0.3">홍익대 방면</text>
-        <text class="vm-hint" x="514" y="470" font-size="11.5" letter-spacing="0.3">망원동 방면</text>
+        <text class="vm-hint" x="66" y="62" font-size="17" letter-spacing="0.3">홍익대 방면</text>
+        <text class="vm-hint" x="600" y="492" font-size="17" letter-spacing="0.3" text-anchor="end">망원동 방면</text>
 
         <!-- 예식장 -->
         <g>
-          <circle cx="348" cy="332" r="38" fill="url(#vmHalo)"/>
-          <line x1="348" y1="292" x2="348" y2="314" stroke="#9C896B" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2.5 3.5" stroke-linecap="round"/>
-          <rect x="331" y="315" width="34" height="34" rx="8" fill="#FEFEFD" stroke="#9C896B" stroke-width="1.5"/>
-          <text class="vm-ws" x="348" y="336" font-size="11.5" text-anchor="middle">WS</text>
-          <text class="vm-name" x="348" y="372" font-size="21" text-anchor="middle" letter-spacing="0.4">웨딩시그니처</text>
-          <text class="vm-time" x="348" y="391" font-size="14" text-anchor="middle" letter-spacing="0.2">2F 트리니티홀</text>
+          <circle cx="348" cy="340" r="40" fill="url(#vmHalo)"/>
+          <line x1="348" y1="296" x2="348" y2="318" stroke="#9C896B" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2.5 3.5" stroke-linecap="round"/>
+          <rect x="330" y="322" width="36" height="36" rx="8" fill="#FEFEFD" stroke="#9C896B" stroke-width="1.5"/>
+          <text class="vm-ws" x="348" y="346" font-size="13" text-anchor="middle">WS</text>
+          <text class="vm-name" x="348" y="390" font-size="27" text-anchor="middle" letter-spacing="0.4">웨딩시그니처</text>
+          <text class="vm-time" x="348" y="413" font-size="19" text-anchor="middle" letter-spacing="0.2">2F 트리니티홀</text>
         </g>
 
         <!-- 홍대입구역 -->
         <g>
-          <circle cx="150" cy="170" r="17" fill="#FEFEFD"/>
-          <path d="M 150 153 A 17 17 0 0 0 150 187" fill="none" stroke="#3CB44A" stroke-width="2.8"/>
-          <path d="M 150 153 A 17 17 0 0 1 150 187" fill="none" stroke="#0090D2" stroke-width="2.8"/>
-          <text class="vm-badge" x="143.4" y="174.6" font-size="13" fill="#3CB44A" text-anchor="middle">2</text>
-          <text class="vm-badge" x="157.6" y="174.2" font-size="10.8" fill="#0090D2" text-anchor="middle">공</text>
-          <text class="vm-sub" x="198" y="122" font-size="15.5" letter-spacing="0.1">2호선 · 공항철도</text>
-          <text class="vm-name" x="196" y="148" font-size="22" letter-spacing="0.2">홍대입구역</text>
-          <text class="vm-time" x="198" y="172" font-size="15.5">9번 출구 · 도보 15분</text>
+          <circle cx="150" cy="172" r="19" fill="#FEFEFD"/>
+          <path d="M 150 153 A 19 19 0 0 0 150 191" fill="none" stroke="#3CB44A" stroke-width="3"/>
+          <path d="M 150 153 A 19 19 0 0 1 150 191" fill="none" stroke="#0090D2" stroke-width="3"/>
+          <text class="vm-badge" x="142.6" y="177.6" font-size="16" fill="#3CB44A" text-anchor="middle">2</text>
+          <text class="vm-badge" x="158.8" y="177.2" font-size="13" fill="#0090D2" text-anchor="middle">공</text>
+          <text class="vm-sub" x="196" y="100" font-size="18" letter-spacing="0.1">2호선 · 공항철도 · 경의중앙선</text>
+          <text class="vm-name" x="196" y="134" font-size="28" letter-spacing="0.2">홍대입구역</text>
+          <text class="vm-time" x="196" y="164" font-size="21">1번 출구 · 도보 15분</text>
         </g>
 
         <!-- 합정역 -->
         <g>
-          <circle cx="450" cy="335" r="17" fill="#FEFEFD"/>
-          <path d="M 450 318 A 17 17 0 0 0 450 352" fill="none" stroke="#3CB44A" stroke-width="2.8"/>
-          <path d="M 450 318 A 17 17 0 0 1 450 352" fill="none" stroke="#CD7C2F" stroke-width="2.8"/>
-          <text class="vm-badge" x="443.4" y="339.6" font-size="13" fill="#3CB44A" text-anchor="middle">2</text>
-          <text class="vm-badge" x="457.4" y="339.6" font-size="13" fill="#CD7C2F" text-anchor="middle">6</text>
-          <text class="vm-sub" x="480" y="300" font-size="15.5" letter-spacing="0.1">2호선 · 6호선</text>
-          <text class="vm-name" x="478" y="326" font-size="22" letter-spacing="0.2">합정역</text>
-          <text class="vm-time" x="540" y="412" font-size="15.5" text-anchor="end">2번 출구 · 도보 5분</text>
+          <circle cx="460" cy="348" r="19" fill="#FEFEFD"/>
+          <path d="M 460 329 A 19 19 0 0 0 460 367" fill="none" stroke="#3CB44A" stroke-width="3"/>
+          <path d="M 460 329 A 19 19 0 0 1 460 367" fill="none" stroke="#CD7C2F" stroke-width="3"/>
+          <text class="vm-badge" x="452.6" y="353.6" font-size="16" fill="#3CB44A" text-anchor="middle">2</text>
+          <text class="vm-badge" x="468.4" y="353.6" font-size="16" fill="#CD7C2F" text-anchor="middle">6</text>
+          <text class="vm-sub" x="598" y="260" font-size="18" letter-spacing="0.1" text-anchor="end">2호선 · 6호선</text>
+          <text class="vm-name" x="598" y="294" font-size="28" letter-spacing="0.2" text-anchor="end">합정역</text>
+          <text class="vm-time" x="598" y="460" font-size="21" text-anchor="end">2번 출구 · 도보 5분</text>
         </g>
-
-        <text class="vm-hint" x="310" y="502" font-size="11" text-anchor="middle" letter-spacing="0.3">※ 약도이므로 실제 축척과 다릅니다</text>
       </svg>
+      <p class="map-note">※ 약도이므로 실제 축척과 다릅니다</p>
       <figcaption class="map-caption"><b>웨딩시그니처 2F 트리니티홀</b><br>서울 마포구 양화로 87</figcaption>
     </figure>
 
@@ -1587,7 +1609,7 @@
     <div class="transit-list">
       <div class="transit-item">
         <strong>지하철</strong>
-        <p>2호선·6호선 합정역 2번 출구에서 도보 5분<br>2호선·공항철도·경의중앙선 홍대입구역 9번 출구에서 도보 15분</p>
+        <p>2호선·6호선 합정역 2번 출구에서 도보 5분<br>2호선·공항철도·경의중앙선 홍대입구역 1번 출구에서 도보 15분</p>
       </div>
       <div class="transit-item">
         <strong>자가용</strong>
@@ -1631,7 +1653,7 @@
     <h2 class="sec-ko">축하의 말씀</h2>
     <div class="divider-line"></div>
 
-    <div class="like-wrap" id="likeWrap" hidden>
+    <div class="like-wrap" id="likeWrap">
       <button class="like-btn" id="likeBtn" type="button" aria-pressed="false" aria-label="축하해요">
         <span class="like-heart" aria-hidden="true">♥</span>
         <span class="like-text">축하해요</span>
@@ -1681,20 +1703,20 @@
     </g>
   </svg>
 </button>
-<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
 
 <!-- 사진 크게 보기 (스와이프) -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <div class="lb-track" id="lbTrack">
-    <div class="lb-slide"><img src="photo1.jpg" alt="웨딩 사진 1"></div>
-    <div class="lb-slide"><img src="photo2.jpg" alt="웨딩 사진 2"></div>
-    <div class="lb-slide"><img src="photo3.jpg" alt="웨딩 사진 3"></div>
-    <div class="lb-slide"><img src="photo4.jpg" alt="웨딩 사진 4"></div>
-    <div class="lb-slide"><img src="photo5.jpg" alt="웨딩 사진 5"></div>
-    <div class="lb-slide"><img src="photo6.jpg" alt="웨딩 사진 6"></div>
-    <div class="lb-slide"><img src="photo7.jpg" alt="웨딩 사진 7"></div>
-    <div class="lb-slide"><img src="photo8.jpg" alt="웨딩 사진 8"></div>
-    <div class="lb-slide"><img src="photo9.jpg" alt="웨딩 사진 9"></div>
+    <div class="lb-slide"><img data-src="photo1.jpg" alt="웨딩 사진 1" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img data-src="photo2.jpg" alt="웨딩 사진 2" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img data-src="photo3.jpg" alt="웨딩 사진 3" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img data-src="photo4.jpg" alt="웨딩 사진 4" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img data-src="photo5.jpg" alt="웨딩 사진 5" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img data-src="photo6.jpg" alt="웨딩 사진 6" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img data-src="photo7.jpg" alt="웨딩 사진 7" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img data-src="photo8.jpg" alt="웨딩 사진 8" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img data-src="photo9.jpg" alt="웨딩 사진 9" loading="lazy" decoding="async"></div>
   </div>
   <button class="lb-close" id="lbClose" type="button" aria-label="사진 크게 보기 닫기">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -1784,12 +1806,19 @@
     e.preventDefault();
     var value = btn.getAttribute('data-copy');
     var msg = btn.getAttribute('data-toast') || '복사했습니다';
-    var label = btn.textContent;
+    /* 원래 문구는 버튼에 한 번만 저장해 둡니다.
+       누른 시점의 textContent를 읽으면 연타 시 '복사됨'을 원래 문구로 기억해 고착됩니다. */
+    var label = btn.getAttribute('data-label');
+    if (!label) {
+      label = btn.textContent;
+      btn.setAttribute('data-label', label);
+    }
     copyText(value, function (ok) {
       if (ok) {
         toast(msg);
         btn.textContent = '복사됨';
-        setTimeout(function () { btn.textContent = label; }, 1500);
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function () { btn.textContent = label; }, 1500);
       } else {
         toast('복사가 되지 않아요. 길게 눌러 선택해 주세요');
       }
@@ -1928,6 +1957,26 @@
   var lbCur = 0;
   var scrollRaf = 0;
 
+  /* 사진은 라이트박스를 열 때 그 장(과 앞뒤 한 장)만 그때 내려받습니다.
+     처음부터 9장(약 1.3MB)을 받지 않게 data-src → src로 옮깁니다. */
+  function lbLoad(idx) {
+    var slide = lbSlides[idx];
+    if (!slide || !slide.querySelector) return;
+    var img = slide.querySelector('img');
+    if (!img) return;
+    var ds = img.getAttribute('data-src');
+    if (ds && !img.getAttribute('src')) {
+      img.removeAttribute('data-src');
+      img.setAttribute('src', ds);
+    }
+  }
+
+  function lbWarm(idx) {
+    lbLoad(idx - 1);
+    lbLoad(idx);
+    lbLoad(idx + 1);
+  }
+
   function lbUpdateCount() {
     if (!lbTrack) return;
     var w = lbTrack.clientWidth || 1;
@@ -1936,9 +1985,11 @@
     if (idx > total - 1) idx = total - 1;
     lbCur = idx;
     lbCount.textContent = (idx + 1) + ' / ' + total;
+    lbWarm(idx);
   }
 
   function openLightbox(idx) {
+    lbWarm(idx);
     lb.classList.add('open');
     document.documentElement.classList.add('lb-open');
     document.body.classList.add('lb-open');
@@ -2039,7 +2090,7 @@
     fadeRaf = requestAnimationFrame(step);
   }
 
-  function bgmPlay(isAuto) {
+  function bgmPlay(isAuto, done) {
     if (!bgm) return;
     try { bgm.volume = 0; } catch (e) {}
     var p = bgm.play();
@@ -2047,12 +2098,15 @@
       p.then(function () {
         bgmSetState(true);
         bgmFade(bgmVolume, isAuto ? 2400 : 600);
+        if (done) done(true);
       }).catch(function () {
         bgmSetState(false);
         if (!isAuto) toast('음악을 재생할 수 없어요');
+        if (done) done(false);
       });
     } else {
       bgmSetState(true);
+      if (done) done(true);
     }
   }
 
@@ -2070,23 +2124,50 @@
   });
 
   if (bgm) {
-    // 자동 재생 시도 → 막히면 첫 터치·스크롤에서 이어서 재생
-    bgmPlay(true);
+    /* 자동 재생이 막히면 진짜 사용자 제스처에서 한 번 더 시도합니다.
+       wheel·scroll은 브라우저가 사용자 활성화로 보지 않아 재생이 거부되므로 넣지 않고,
+       리스너는 재생이 실제로 성공했을 때만 해제해 실패한 시도가 기회를 소진하지 않게 합니다. */
     var gestureUsed = false;
-    var gestures = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
-    function onFirstGesture(e) {
-      if (gestureUsed) return;
-      // 음악 버튼 탭은 버튼 핸들러가 처리 (자동 재생과 겹쳐 바로 멈추는 것을 막음)
-      if (e && e.target && bgmBtn.contains(e.target)) return;
-      gestureUsed = true;
+    var gestureTrying = false;
+    var gestures = ['pointerdown', 'touchstart', 'keydown'];
+
+    function clearGestures() {
       gestures.forEach(function (ev) {
         document.removeEventListener(ev, onFirstGesture, true);
       });
-      if (!bgmPlaying && !bgmUserPaused) bgmPlay(true);
     }
+
+    function startAutoPlay() {
+      if (gestureUsed || bgmUserPaused || !bgm.paused) return;
+      bgmPlay(true, function (ok) {
+        if (!ok) return;
+        gestureUsed = true;
+        clearGestures();
+      });
+    }
+
+    function onFirstGesture(e) {
+      if (gestureUsed || gestureTrying) return;
+      // 음악 버튼 탭은 버튼 핸들러가 처리 (자동 재생과 겹쳐 바로 멈추는 것을 막음)
+      if (e && e.target && bgmBtn.contains(e.target)) return;
+      if (bgmUserPaused) return;
+      if (!bgm.paused && bgmPlaying) { gestureUsed = true; clearGestures(); return; }
+      gestureTrying = true;
+      bgmPlay(true, function (ok) {
+        gestureTrying = false;
+        if (!ok) return;
+        gestureUsed = true;
+        clearGestures();
+      });
+    }
+
     gestures.forEach(function (ev) {
       document.addEventListener(ev, onFirstGesture, { passive: true, capture: true });
     });
+
+    /* preload="none"이라 첫 화면(히어로 사진·폰트)이 끝난 뒤에 자동 재생을 시도합니다. */
+    if (document.readyState === 'complete') startAutoPlay();
+    else window.addEventListener('load', startAutoPlay, { once: true });
   }
 
   /* ── 핀치 줌·더블 탭 확대 방지 ── */
@@ -2382,6 +2463,7 @@
      누르는 즉시 화면을 먼저 바꾸고(낙관적 UI), 서버 저장은 뒤에서 따라붙습니다.
      ───────────────────────────────────────── */
   var LIKE_KEY = 'wedding_liked';
+  var LIKE_COUNT_KEY = 'wedding_page_likes';
   var likeWrap = document.getElementById('likeWrap');
   var likeBtn = document.getElementById('likeBtn');
   var likeHeart = likeBtn ? likeBtn.querySelector('.like-heart') : null;
@@ -2403,6 +2485,20 @@
     } catch (e) {}
   }
 
+  /* 마지막으로 본 좋아요 수를 기기에 저장해 두고, 서버 응답 전에 바로 그립니다 */
+  function likeCacheGet() {
+    try {
+      var raw = window.localStorage.getItem(LIKE_COUNT_KEY);
+      if (raw === null) return null;
+      var n = Number(raw);
+      return isFinite(n) ? Math.max(0, Math.round(n)) : null;
+    } catch (e) { return null; }
+  }
+
+  function likeCacheSet(n) {
+    try { window.localStorage.setItem(LIKE_COUNT_KEY, String(n)); } catch (e) {}
+  }
+
   /* 화면 숫자 = 서버 총계 + (내 선택 - 서버에 반영된 내 선택) */
   function likeShown() {
     var v = likeServer + (likeLiked ? 1 : 0) - (likeServerLiked ? 1 : 0);
@@ -2421,12 +2517,14 @@
   /* 서버 응답의 pageLikes로 맞춥니다. 숫자가 아니면(구버전) 버튼을 감춥니다. */
   function likeApplyServer(n) {
     if (typeof n !== 'number' || !isFinite(n)) {
-      if (likeWrap) likeWrap.hidden = true;
+      /* 구버전 스크립트: 버튼만 감추고 자리(높이)는 그대로 둬 아래 폼이 움직이지 않게 합니다 */
+      if (likeWrap) likeWrap.classList.add('is-off');
       return;
     }
     likeServer = Math.max(0, Math.round(n));
     likeServerLiked = likeLiked;
-    if (likeWrap) likeWrap.hidden = false;
+    likeCacheSet(likeServer);
+    if (likeWrap) likeWrap.classList.remove('is-off');
     likePaint();
   }
 
@@ -2447,6 +2545,7 @@
       }
       likeServer = Math.max(0, Math.round(data.pageLikes));
       likeServerLiked = intent;
+      likeCacheSet(likeServer);
       likePaint();
     }).catch(function () {
       /* 실제로 저장에 실패했을 때만 서버에 저장된 상태로 되돌립니다 */
@@ -2483,6 +2582,10 @@
 
   if (likeBtn) {
     likeLiked = likeStored();
+    /* 서버 응답 전에도 자리가 비어 보이지 않게 마지막 값을 바로 그립니다 */
+    var cachedLikes = likeCacheGet();
+    if (cachedLikes !== null) likeServer = cachedLikes;
+    likePaint();
     likeBtn.addEventListener('click', likeToggle);
     if (likeHeart) {
       likeHeart.addEventListener('animationend', function () {
