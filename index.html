@@ -383,6 +383,37 @@
 
   .family-child { font-weight: 500; letter-spacing: 0.08em; }
 
+  /* ── Invitation point cut ── */
+  .pointcut {
+    margin: 0 auto 34px;
+    max-width: 300px;
+  }
+
+  .pointcut-frame {
+    position: relative;
+    background: var(--surface);
+    padding: 9px;
+    border: 1px solid var(--line-gold);
+  }
+
+  /* frame-mat와 같은 얇은 이중 샴페인골드 헤어라인 (바깥 테두리에서 4px 안쪽) */
+  .pointcut-frame::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(156, 137, 107, 0.22);
+    pointer-events: none;
+  }
+
+  .pointcut-frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 50%;
+    background: var(--surface);
+  }
+
   /* ── Calendar & D-Day ── */
   .cal-card {
     background: var(--surface);
@@ -1489,6 +1520,12 @@
       저희 두 사람이 하나 되는 뜻깊은 자리에<br>
       함께하시어 자리를 빛내주시면 감사하겠습니다.
     </p>
+
+    <figure class="pointcut">
+      <div class="pointcut-frame">
+        <img src="pointcut-redthread.jpg" alt="결혼반지와 빨간 실로 이어진 두 손" loading="lazy" decoding="async">
+      </div>
+    </figure>
 
     <div class="family-box">
       <div class="family-row">
