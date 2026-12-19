@@ -91,6 +91,20 @@
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+  /* ── 이미지 저장·복사·드래그·길게 누르기 차단 ──
+     모든 img(기존·동적 생성 포함)에 적용. pointer-events는 건드리지 않습니다:
+     라이트박스 바깥 여백 클릭 닫기가 e.target === IMG로 동작하기 때문입니다. */
+  img {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+  }
+
   /* iOS Safari가 전화번호 등을 자동 링크로 감싸며 넣는 밑줄·색 변경 차단 */
   a[x-apple-data-detectors] {
     color: inherit !important;
@@ -1497,7 +1511,7 @@
     <p class="hero-subdate">SATURDAY 5:40 PM</p>
 
     <div class="frame-mat">
-      <img src="photo1.jpg" alt="김민규 조성은 웨딩 사진">
+      <img draggable="false" src="photo1.jpg" alt="김민규 조성은 웨딩 사진">
     </div>
 
     <div class="hero-names">
@@ -1523,7 +1537,7 @@
 
     <figure class="pointcut">
       <div class="pointcut-frame">
-        <img src="pointcut-redthread.jpg" alt="결혼반지와 빨간 실로 이어진 두 손" loading="lazy" decoding="async">
+        <img draggable="false" src="pointcut-redthread.jpg" alt="결혼반지와 빨간 실로 이어진 두 손" loading="lazy" decoding="async">
       </div>
     </figure>
 
@@ -1572,31 +1586,31 @@
 
     <div class="gallery-grid">
       <button class="gallery-item" type="button" data-idx="0" aria-label="웨딩 사진 1 크게 보기">
-        <img src="photo1.jpg" alt="웨딩 사진 1" loading="lazy">
+        <img draggable="false" src="photo1.jpg" alt="웨딩 사진 1" loading="lazy">
       </button>
       <button class="gallery-item" type="button" data-idx="1" aria-label="웨딩 사진 2 크게 보기">
-        <img src="photo2.jpg" alt="웨딩 사진 2" loading="lazy">
+        <img draggable="false" src="photo2.jpg" alt="웨딩 사진 2" loading="lazy">
       </button>
       <button class="gallery-item" type="button" data-idx="2" aria-label="웨딩 사진 3 크게 보기">
-        <img src="photo3.jpg" alt="웨딩 사진 3" loading="lazy">
+        <img draggable="false" src="photo3.jpg" alt="웨딩 사진 3" loading="lazy">
       </button>
       <button class="gallery-item" type="button" data-idx="3" aria-label="웨딩 사진 4 크게 보기">
-        <img src="photo4.jpg" alt="웨딩 사진 4" loading="lazy">
+        <img draggable="false" src="photo4.jpg" alt="웨딩 사진 4" loading="lazy">
       </button>
       <button class="gallery-item" type="button" data-idx="4" aria-label="웨딩 사진 5 크게 보기">
-        <img src="photo5.jpg" alt="웨딩 사진 5" loading="lazy">
+        <img draggable="false" src="photo5.jpg" alt="웨딩 사진 5" loading="lazy">
       </button>
       <button class="gallery-item" type="button" data-idx="5" aria-label="웨딩 사진 6 크게 보기">
-        <img src="photo6.jpg" alt="웨딩 사진 6" loading="lazy">
+        <img draggable="false" src="photo6.jpg" alt="웨딩 사진 6" loading="lazy">
       </button>
       <button class="gallery-item" type="button" data-idx="6" aria-label="웨딩 사진 7 크게 보기">
-        <img src="photo7.jpg" alt="웨딩 사진 7" loading="lazy">
+        <img draggable="false" src="photo7.jpg" alt="웨딩 사진 7" loading="lazy">
       </button>
       <button class="gallery-item" type="button" data-idx="7" aria-label="웨딩 사진 8 크게 보기">
-        <img src="photo8.jpg" alt="웨딩 사진 8" loading="lazy">
+        <img draggable="false" src="photo8.jpg" alt="웨딩 사진 8" loading="lazy">
       </button>
       <button class="gallery-item" type="button" data-idx="8" aria-label="웨딩 사진 9 크게 보기">
-        <img src="photo9.jpg" alt="웨딩 사진 9" loading="lazy">
+        <img draggable="false" src="photo9.jpg" alt="웨딩 사진 9" loading="lazy">
       </button>
     </div>
     <p class="gallery-hint">사진을 누르면 크게 보실 수 있습니다</p>
@@ -1810,15 +1824,15 @@
 <!-- 사진 크게 보기 (스와이프) -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <div class="lb-track" id="lbTrack">
-    <div class="lb-slide"><img data-src="photo1.jpg" alt="웨딩 사진 1" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img data-src="photo2.jpg" alt="웨딩 사진 2" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img data-src="photo3.jpg" alt="웨딩 사진 3" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img data-src="photo4.jpg" alt="웨딩 사진 4" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img data-src="photo5.jpg" alt="웨딩 사진 5" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img data-src="photo6.jpg" alt="웨딩 사진 6" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img data-src="photo7.jpg" alt="웨딩 사진 7" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img data-src="photo8.jpg" alt="웨딩 사진 8" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img data-src="photo9.jpg" alt="웨딩 사진 9" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo1.jpg" alt="웨딩 사진 1" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo2.jpg" alt="웨딩 사진 2" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo3.jpg" alt="웨딩 사진 3" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo4.jpg" alt="웨딩 사진 4" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo5.jpg" alt="웨딩 사진 5" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo6.jpg" alt="웨딩 사진 6" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo7.jpg" alt="웨딩 사진 7" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo8.jpg" alt="웨딩 사진 8" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo9.jpg" alt="웨딩 사진 9" loading="lazy" decoding="async"></div>
   </div>
   <button class="lb-close" id="lbClose" type="button" aria-label="사진 크게 보기 닫기">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -1833,6 +1847,93 @@
 <script>
 (function () {
   'use strict';
+
+  /* ─────────────────────────────────────────
+     이미지 저장·복사·드래그 차단
+     · CSS(img { -webkit-touch-callout:none; user-select:none; -webkit-user-drag:none })와 함께 동작합니다.
+     · pointer-events나 touchstart 기본 동작은 건드리지 않으므로
+       스크롤·스와이프·사진 탭(라이트박스 열기/닫기/넘기기)은 그대로 동작합니다.
+     ───────────────────────────────────────── */
+  var IMG_AREA_SEL = '.frame-mat, .pointcut-frame, .gallery-item, .lb-slide, .lb-track, .lightbox, .map-figure';
+
+  function isImageArea(target) {
+    if (!target || target.nodeType !== 1) return false;
+    if (target.tagName === 'IMG') return true;
+    return !!(target.closest && target.closest(IMG_AREA_SEL));
+  }
+
+  function hardenImg(img) {
+    if (img && img.tagName === 'IMG' && img.getAttribute('draggable') !== 'false') {
+      img.setAttribute('draggable', 'false');
+    }
+  }
+
+  function hardenImages(root) {
+    if (!root) return;
+    if (root.nodeType === 1 && root.tagName === 'IMG') hardenImg(root);
+    if (root.querySelectorAll) {
+      var imgs = root.querySelectorAll('img');
+      for (var i = 0; i < imgs.length; i++) hardenImg(imgs[i]);
+    }
+  }
+
+  hardenImages(document);
+
+  /* 나중에 JS로 추가·동적으로 생성되는 모든 img에도 draggable="false" 자동 적용 */
+  if (window.MutationObserver) {
+    var imgObserver = new MutationObserver(function (mutations) {
+      for (var mi = 0; mi < mutations.length; mi++) {
+        var added = mutations[mi].addedNodes;
+        for (var ni = 0; ni < added.length; ni++) hardenImages(added[ni]);
+      }
+    });
+    imgObserver.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  /* 우클릭(데스크톱) · 길게 누르기(Android Chrome의 contextmenu) 차단 */
+  document.addEventListener('contextmenu', function (e) {
+    if (isImageArea(e.target)) e.preventDefault();
+  }, { capture: true });
+
+  /* 이미지 드래그 시작 차단 */
+  document.addEventListener('dragstart', function (e) {
+    if (isImageArea(e.target)) e.preventDefault();
+  }, { capture: true });
+
+  /* 이미지 복사 차단. 입력칸(방명록·비밀번호)과 계좌번호 등 텍스트 복사는 통과시킵니다. */
+  document.addEventListener('copy', function (e) {
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    var imageCopied = false;
+    try {
+      if (e.clipboardData && e.clipboardData.items) {
+        for (var ci = 0; ci < e.clipboardData.items.length; ci++) {
+          var item = e.clipboardData.items[ci];
+          if (item && item.type && item.type.indexOf('image/') === 0) { imageCopied = true; break; }
+        }
+      }
+    } catch (err) {}
+    if (!imageCopied && window.getSelection) {
+      var sel = window.getSelection();
+      if (sel && sel.rangeCount) {
+        var range = sel.getRangeAt(0);
+        if (!range.collapsed) {
+          var sc = range.startContainer;
+          var startEl = sc.nodeType === 1 ? sc : sc.parentElement;
+          if (startEl && (startEl.tagName === 'IMG' || (startEl.closest && startEl.closest(IMG_AREA_SEL)))) {
+            imageCopied = true;
+          }
+          if (!imageCopied) {
+            try {
+              var frag = range.cloneContents();
+              if (frag && frag.querySelector && frag.querySelector('img')) imageCopied = true;
+            } catch (err2) {}
+          }
+        }
+      }
+    }
+    if (imageCopied) e.preventDefault();
+  }, { capture: true });
 
   /* ─────────────────────────────────────────────
      계좌 정보
