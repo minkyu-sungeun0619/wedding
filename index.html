@@ -379,16 +379,20 @@
   /* ── Greeting ── */
   .poem {
     font-family: var(--serif-ko);
+    /* 확정 4행시 네 줄이 모든 휴대폰 폭에서 한 줄씩(총 4줄) 들어가도록 화면 폭에 맞춰 글자 크기를 조정.
+       가장 긴 4행(31자)은 14px에서 실측 약 369px → 좌우로 10px씩 넓힌 블록(100vw - 32px)의
+       약 94% 안에 들어오도록 나눈 값(여유 6%). 430px 이상에서는 기존 14px 그대로. */
     font-size: 14px;
+    font-size: clamp(9px, calc((100vw - 32px) / 28.4), 14px);
     font-weight: 300;
     line-height: 2.25;
     letter-spacing: 0.012em;
     color: var(--ink-soft);
-    margin: 0 0 36px;
+    margin: 0 -10px 36px;
     word-break: keep-all;
   }
 
-  /* 확정 4행시: 한 줄씩 블록으로 두고, 두 줄로 접힐 때는 좌우 길이를 고르게 맞춤 */
+  /* 확정 4행시: 한 줄씩 블록으로 두고(아주 좁은 화면에서 접힐 때만 좌우 길이를 고르게 맞춤) */
   .poem-line {
     display: block;
     text-wrap: balance;
