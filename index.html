@@ -6,6 +6,9 @@
 /* 새로고침·뒤로가기에서 이전 스크롤 위치가 복원되지 않도록 → 항상 맨 위(표지)부터 */
 (function () {
   if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  /* 청첩장의 '우리의 러브 스토리' 버튼(#storyBtn)으로 바로 돌아온 경우:
+     등장 애니메이션을 건너뛰고 버튼을 바로 보이게 한다 */
+  if (location.hash === '#storyBtn') { document.documentElement.classList.add('return-story'); }
   function toTop() {
     if (location.hash) return;
     window.scrollTo(0, 0);
@@ -1543,12 +1546,15 @@
   .section.story-entry {
     padding: 30px 26px 32px;
   }
+  /* #storyBtn 해시로 돌아온 경우엔 등장 애니메이션 없이 바로 표시 */
+  html.return-story .section.story-entry { opacity: 1; transform: none; transition: none; }
   .story-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     max-width: 100%;
+    scroll-margin-top: 24px;
     padding: 15px 26px 15px 22px;
     border: 1px solid rgba(156, 137, 107, 0.42);
     border-radius: 999px;
@@ -2983,6 +2989,28 @@
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
+})();
+</script>
+<script>
+/* #storyBtn 해시로 돌아온 경우: 웹폰트 로드 등으로 레이아웃이 밀려도 버튼 위치를 그대로 유지 */
+(function () {
+  if (location.hash !== '#storyBtn') return;
+  var el = document.getElementById('storyBtn');
+  if (!el) return;
+  var moved = false;
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { moved = true; }, { passive: true, capture: true });
+  });
+  function land() {
+    if (moved) return;
+    try { el.scrollIntoView({ block: 'start' }); } catch (e) { el.scrollIntoView(); }
+  }
+  land();
+  window.addEventListener('load', land);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { setTimeout(land, 60); });
+  }
+  [150, 420, 900].forEach(function (ms) { setTimeout(land, ms); });
 })();
 </script>
 </body>
